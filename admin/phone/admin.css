@@ -1,5 +1,5 @@
 /* Narrow admin uses the same navigation and form model as the wide layout.
-   Sizes shared with the earlier day study come from phone.css. */
+   Shared mobile sizes come from phone.css. */
 @media(max-width:760px){
  .desktop{--inset:16px;--phone-pad:max(16px,(100vw - 540px)/2);--bottom:calc(67px + env(safe-area-inset-bottom));--safe-top:env(safe-area-inset-top)}
  .desktop :is(button,a,summary){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -10,7 +10,7 @@
  .desktop .theme-choice{width:auto}
  .desktop .scroller,.desktop .panel-body{overscroll-behavior:contain;scroll-padding-block:18px}
  .desktop .mast{padding:var(--safe-top) var(--inset) 0;height:calc(63px + var(--safe-top));gap:3px;overflow:visible}
- .desktop .mast .wordmark{width:calc(124px * var(--wordmark-scale,1));min-width:0;flex-shrink:1}
+ .desktop .mast .wordmark{width:calc(124px * var(--wordmark-scale));min-width:0;flex-shrink:1}
  .desktop .mast :is(.queue,.primary,.ib){height:44px;flex:none}
  .desktop .mast>.primary,.desktop .phone-heading .phone-add{background:var(--ink);color:var(--paper);width:44px;padding:0;border-radius:50%}
  .desktop .phone-heading .phone-add:hover{background:var(--action-hover)}

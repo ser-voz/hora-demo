@@ -30,7 +30,7 @@ const demoButton=()=>btn((ui.scene!=='normal'?ui.scene==='empty'?L.empty:L.refus
 function demoPanel(){
   const roleList=Object.entries(roles).filter(([r])=>ui.scene==='empty'||r==='owner'||members.some(m=>m.role===r&&m.active)).map(([r,name])=>[r,name+' · '+(r==='manager'?members.find(m=>m.active&&m.role===r)?.locations.map(id=>branches[id]).join(', ')||branches[0]:rolePerson(r).name)])
   panel(L.demo,linkRow('demoBooking',L.bookingDemo,'','arrow')+select(L.viewAs,'role',roleList,ui.role,'data-demo')+select(L.sampleState,'scene',[['normal',L.everydayUse],['empty',L.emptyWorkspace],['error',L.refuseTheNextAction],...editor()?[['partial',L.demoPartial]]:[],...canBook()?[['expired',L.demoExpired],['removed',L.demoUnassigned]]:[]],ui.scene,'data-demo')+hint(L.emptyWorkspaceResetsTheSampleDataChanges)+
-    heading(L.preview,linkRow('auth:signin',L.signIn,'','client')+linkRow('auth:signup',L.createABusiness,'','plus')+linkRow('auth:terms',L.updatedTerms,'','book')+linkRow('demoReview',L.pageInReview,'','system')+linkRow('demoLive',L.publishedPage,'','system')+linkRow('demoColors',L.previewColors,'','light')+linkRow('demoLogo',L.compareLogos,'','edit')),btn(L.resetDemo,'reset')+primary(L.done,'close','check'))
+    heading(L.preview,linkRow('auth:signin',L.signIn,'','client')+linkRow('auth:signup',L.createABusiness,'','plus')+linkRow('auth:terms',L.updatedTerms,'','book')+linkRow('demoReview',L.pageInReview,'','system')+linkRow('demoLive',L.publishedPage,'','system')+linkRow('demoColors',L.previewColors,'','light')),btn(L.resetDemo,'reset')+primary(L.done,'close','check'))
 }
 function actions(){
   switch(ui.page){
@@ -170,7 +170,6 @@ function activate(el){
     case 'demoColors':openColorPreview();break
     case 'pageDevice':setPreviewDevice(arg);break
     case 'pageMode':case 'pageAccent':setPreviewColor(act,arg);break
-    case 'demoLogo':panel(L.chooseALogo,logoOptions(),'','logo-sheet menu-sheet');break
     case 'demoLive':case 'demoReview':
       ui.auth=null;ui.role='owner';web.state=act==='demoLive'?'published':'review';navigate('Business page');break
     case 'reset':if(location.search||location.hash){const url=new URL(location.href);url.search='';url.hash='';location.href=url.href;if(!location.search)location.reload()}else location.reload();break
@@ -178,7 +177,6 @@ function activate(el){
     case 'inbox':popup(el,inboxPreview(),'inbox-preview');break
     case 'mode':popup(el,['Day','Week','List'].map(v=>popRow(titles[v],'view:'+v,ui.view===v)).join(''));break
     case 'nav':navigate(arg);break
-    case 'brand':selectLogo(arg);break
     case 'theme':selectTheme(arg);break
     case 'close':closePanel(true);break
     case 'untoast':$('#toast').hidden=true;break

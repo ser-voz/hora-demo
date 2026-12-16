@@ -2,9 +2,8 @@
 .studio-view main{background:var(--surface)}
 .mast,.day-tools,.mast nav,.wordmark,.stepper{display:flex;align-items:center;flex:none}
 .mast{background:var(--paper);height:72px;border-bottom:1px solid var(--line);padding:0 var(--inset);gap:4px}
-/* Preserve letter height when the wordmark is shown on its own. */
-:root[data-brand="type"]{--wordmark-scale:calc(1.16 * 264 / 416)}
-.wordmark{width:calc(151px * var(--wordmark-scale,1));min-height:44px}
+:root{--wordmark-scale:calc(1.16 * 264 / 416)}
+.wordmark{width:calc(151px * var(--wordmark-scale));min-height:44px}
 .wordmark img{display:block;width:100%;height:auto}
 .mast nav{margin-left:clamp(38px,5vw,97px);height:100%;gap:clamp(20px,2.55vw,50px)}
 .tab{height:100%;color:var(--mid);font-weight:500;font-size:15px;position:relative}
@@ -79,7 +78,7 @@
  .sheet-calendar .column-head strong{font-size:14px}.day-tools>.btn,.queue{padding-inline:11px}
  .sheet-calendar .event:not(.break){padding-inline:10px}
 }
-@media(max-width:970px){.workspace span,.workspace svg,.queue span{display:none}.day-tools>.primary span{display:none}.day-tools>.primary{width:43px}.mast nav{margin-left:18px;gap:16px}.tab{font-size:14px}.wordmark{width:calc(128px * var(--wordmark-scale,1))}.sheet-calendar .event strong{font-size:14px}}
+@media(max-width:970px){.workspace span,.workspace svg,.queue span{display:none}.day-tools>.primary span{display:none}.day-tools>.primary{width:43px}.mast nav{margin-left:18px;gap:16px}.tab{font-size:14px}.wordmark{width:calc(128px * var(--wordmark-scale))}.sheet-calendar .event strong{font-size:14px}}
 @media(max-width:760px){
  .mast{padding-inline:14px}.mast>.primary{width:38px;height:38px;padding:0}.mast .primary span,.studio-view .request-link{display:none}
  .studio-view .scroller,.studio-view .mobile-dates,.studio-view .people-strip{background:var(--paper)}

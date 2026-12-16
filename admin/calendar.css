@@ -8,15 +8,6 @@
 .month-grid .picked,.month-grid .picked:hover{background:var(--ink);color:var(--paper);font-weight:600}
 .month-grid .today{color:var(--accent);font-weight:600}
 #popup.dates{padding:16px 16px 18px;width:316px}
-.mini .month-head{padding-left:6px}
-.mini strong{font-size:14px;color:white}
-.mini .ib{width:26px;height:30px}
-.mini .month-grid{row-gap:4px;font-size:13px;color:#e6e6eb}
-.mini .month-grid span{color:#93939e}
-.mini .month-grid button{width:25px;height:25px}
-.mini .month-grid .off{color:#767681}
-.mini .month-grid .picked{color:#231d1a;background:var(--peach)}
-.mini .month-grid .today{color:var(--peach)}
 .bar{min-height:72px;display:flex;flex:none;align-items:center;padding:0 var(--pad);gap:10px;border-bottom:1px solid var(--line)}
 .bar .btn{height:40px}
 .date-nav{display:flex;align-items:center;height:40px;border:1px solid var(--border);border-radius:10px}

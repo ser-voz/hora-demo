@@ -1,26 +1,8 @@
-.logo-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.logo-option{position:relative;flex-direction:column;padding:20px 10px 12px;border-radius:14px;gap:12px;border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--mid)}
-.logo-option img{width:100%;max-width:157px;height:40px;object-fit:contain}
-.logo-option .icon{display:none}
-.logo-option[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink);color:var(--ink)}
-.logo-option[aria-pressed=true] .icon{display:block;position:absolute;bottom:12px;right:10px;color:var(--accent)}
-#layer.logo-sheet .logo-options{margin:0;grid-template-columns:1fr}
-#layer.logo-sheet .logo-option{padding-block:24px 15px}
-#layer.logo-sheet .logo-option img{height:52px;max-width:218px}
-#layer.logo-sheet .logo-option .icon{right:18px;bottom:16px}
-@media(min-width:761px){
-  #layer.logo-sheet{margin:auto;inset:0;width:min(440px,90vw);height:fit-content}
-  #layer.logo-sheet .sheet{border-radius:22px;max-height:calc(100dvh - 32px)}
-  #layer.logo-sheet .dismiss{position:static;margin-left:auto;box-shadow:none;background:var(--soft);width:38px;height:38px}
-}
 #toast .toast-label{font-size:inherit;text-align:left;flex:1;min-width:0;overflow-wrap:anywhere;display:block}
 #toast .toast-label span{font-size:12px;color:var(--peach);margin-left:6px;text-decoration:underline}
 #toast [data-act=undo]{font-weight:600;font-size:14px;padding:0 7px;height:40px}
 @media(max-width:760px){
-  #layer.logo-sheet{height:auto}
-  #layer.logo-sheet .sheet{height:auto;max-height:var(--sheet-max)}
-  #layer.logo-sheet .panel-body{flex:1 1 auto}
-  .phone-event,.person-choice,.week-strip button,.logo-option{-webkit-tap-highlight-color:transparent}
+  .phone-event,.person-choice,.week-strip button{-webkit-tap-highlight-color:transparent}
   .section-page.clients .section-sheet{position:relative;isolation:isolate}
   .section-page.clients .client-page{position:relative;z-index:2}
   .section-page.clients .profile-underlay{position:absolute;inset:0;pointer-events:none;background:var(--paper)}

@@ -187,7 +187,7 @@ function closestOpening(){
   for(let day=draft.day;day<=draft.day+14;day++){
     let best=null
     for(const [person] of pickerPeople()){
-      const start=freeTimes(person,day,s.minutes,draft.move).find(t=>draft.move==null||day!==s.day||person!==s.person||t!==s.start)
+      const start=openings(person,day,draft.move).find(t=>draft.move==null||day!==s.day||person!==s.person||t!==s.start)
       if(start!=null&&(!best||best.start>start))best={day,person,start}
     }
     if(best)return best
@@ -211,7 +211,7 @@ function quickDays(){
 }
 function availableTimes(){
   $('#quick-dates').innerHTML=quickDays()
-  const slots=freeTimes(draft.person,draft.day,choice().minutes,draft.move)
+  const slots=openings(draft.person,draft.day,draft.move)
     .filter(t=>draft.move==null||draft.day!==choice().day||t!==choice().start||draft.person!==choice().person)
   if(!slots.includes(draft.start))draft.start=null
   $('#times').innerHTML=slots.length?`<div class="times">${slots.map(t=>btn(time(t),'pickTime:'+t,`btn ${t===draft.start?'primary':''}`,`aria-pressed="${t===draft.start}"`)).join('')}</div>`:timeSuggestion()

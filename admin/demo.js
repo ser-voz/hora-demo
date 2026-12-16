@@ -118,35 +118,15 @@ const ui={
   filter:'Requests',selected:null,client:null,group:-1,query:'', earlier:false,
   visibleCompleted:true,compact:false,weekPerson:0,focusBooking:null,
 }
-// The desktop pilot supplies role and schedule rules. day.html keeps its original fixtures.
-const pilot=document.body.classList.contains('desktop')
-const team = () => pilot?roster():staff.filter(p=>p.branch===ui.branch)
+const team = () => roster()
 const shownTeam = () => team().filter(p=>!ui.team.length||ui.team.includes(p.id))
 const isOpen = b => !['declined','cancelled'].includes(b.status)
-const onBranch = b => pilot?inScope(b):staff[b.person].branch===ui.branch
+const onBranch = b => inScope(b)
 const isVisit = b=> b.client!==null
 const order = (a,b) => a.day-b.day||a.start-b.start||a.person-b.person
 const requests = () => bookings.filter(b=>onBranch(b)&&b.status==='request').sort(order)
-const appointments = (day,p) => bookings.filter(b=>(!pilot||onBranch(b))&&b.day===day && b.person===p && isOpen(b)).sort(order)
-const visitsOf = id=>bookings.filter(b=>(!pilot||canRead(b))&&b.client===id).sort(order)
+const appointments = (day,p) => bookings.filter(b=>onBranch(b)&&b.day===day && b.person===p && isOpen(b)).sort(order)
+const visitsOf = id=>bookings.filter(b=>canRead(b)&&b.client===id).sort(order)
 const holidays = day => dateOf(day).getUTCDay()===0
-function shift(p, day){
-  if(pilot)return working(p,day)
-  if(holidays(day))return null
-  return staff[p]
-}
+const shift = (p,day) => working(p,day)
 const started = b => b.day<0||(!b.day&&b.start<=NOW)
-function free(person,day,start,length,ignore=null){
-  if(pilot)return fits(person,day,start,length,ignore)
-  const hours = shift(person,day)
-  return hours&&day>=0&&(day>0||start>=NOW)&&start>=hours.start&&start+length<=hours.end &&
-    !appointments(day,person).some(b=>b.status!=='missed'&&b.id!==ignore&&b.start<start+length&&b.start+b.minutes>start)
-}
-function freeTimes(person,day,minutes,ignore){
-  if(pilot)return openings(person,day,ignore)
-  const slots=[]
-  for(let t=staff[person].start;t+minutes<=staff[person].end;t+=15){
-    if(free(person,day,t,minutes,ignore))slots.push(t)
-  }
-  return slots
-}

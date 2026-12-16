@@ -2,7 +2,7 @@
  .studio-view{--side:0px;--inset:16px;--bottom:calc(68px + env(safe-area-inset-bottom));--phone-pad:max(16px,calc((100% - 540px)/2))}
  .studio-view main{background:var(--paper)}
  .studio-view .mast{border:none;height:64px;gap:4px;padding-inline:16px}
- .mast .wordmark{width:calc(124px * var(--wordmark-scale,1))}
+ .mast .wordmark{width:calc(124px * var(--wordmark-scale))}
  .mast .queue{display:flex;gap:5px;padding:0 6px}
  .mast .queue b{min-width:20px;font-size:12px;height:20px}
  .mast>.primary{margin-left:4px;width:40px;height:40px}

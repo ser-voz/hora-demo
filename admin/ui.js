@@ -3,7 +3,7 @@ const $ = (selector,node=document)=>node.querySelector(selector)
 const $$ = (selector,node=document)=>Array.from(node.querySelectorAll(selector))
 const esc = v => String(v??'').replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
 const matches = (query,...fields) => fields.join(' ').toLowerCase().includes(query.trim().toLowerCase())
-const matchClient = (q,c) => pilot?clientMatches(q,c):matches(q,c.name,c.phone,c.email) || (/^[\d ()+-]+$/.test(q) && c.phone.replace(/\D/g,'').includes(q.replace(/\D/g,'')))
+const matchClient = (q,c) => clientMatches(q,c)
 const sm = matchMedia('(max-width: 760px)')
 const md = matchMedia('(max-width: 1120px)')
 const icons = {
@@ -48,39 +48,13 @@ const empty=(title,detail='',action='')=>`<div class="empty"><h3>${title}</h3><p
 const dot = idx=>`<i class="dot ${groups[idx].color}"></i>`
 const avatar = (person,size=40) => person.photo||person.url ? `<img class="avatar" src="${person.url||`portraits/${person.photo}.jpg`}" alt="" width="${size}" height="${size}">` :
   `<span class="avatar initial ${groups[(person.id||0)%groups.length].color}" style="width:${size}px;height:${size}px;font-size:${Math.max(12,Math.round(size*.345))}px">${esc(person.name.split(' ').filter(Boolean).slice(0,2).map(n=>n[0]).join('').toUpperCase())}</span>`
-const searchField=(type,placeholder,query='')=>`<label class="search">${icon('search',19)}<input type="search" data-search="${type}" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}" value="${esc(query)}"${pilot&&type==='global'?' autofocus':''}></label>`
+const searchField=(type,placeholder,query='')=>`<label class="search">${icon('search',19)}<input type="search" data-search="${type}" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}" value="${esc(query)}"${type==='global'?' autofocus':''}></label>`
 const field=(label,name,value='',type='text',options='')=>`<label class="field">${label}<input name="${name}" type="${type}" value="${esc(value)}" ${options}></label>`
 function select(label,name,options,value,attrs=''){
   return `<label class="field">${label}<span class="select"><select name="${name}" ${attrs}>${options.map(([val,txt])=>`<option value="${esc(val)}" ${val==value?'selected':''}>${esc(txt)}</option>`).join('')}</select>${icon('down',16)}</span></label>`
 }
 const toggle=(text,name,checked,extra='')=>`<label class="toggle">${text}<input type="checkbox" name="${name}" ${checked?'checked':''} ${extra}></label>`
 const sections = {Calendar:'calendar',Bookings:'book',Clients:'client',Services:'services',Team:'team',Settings:'settings'}
-function navLink(name,active,amount){
-  return btn(`${icon(sections[name]||'more',21)}<span>${name}</span>${amount?`<b class="badge">${amount}</b>`:''}`,name===L.more?'more':'nav:'+name,'nav-item',`${active?'aria-current="page"':''} title="${name}" aria-label="${name}"`)
-}
-function sidebar(){
-  const n=requests().length
-  const links=Object.keys(sections)
-  if(sm.matches)return `<nav class="bottom">${[...links.slice(0,4),L.more].map(name=>navLink(name,name===L.more?links.indexOf(ui.page)>3:ui.page===name,name==='Bookings'?n:0)).join('')}</nav>`
-  return `<aside class="sidebar">
-    <div class="brand-row">
-      ${btn(`<svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="currentColor"/><path d="M16 7v11l8-5" stroke="#1d1d21" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><span>hora.biz</span>`,'nav:Calendar','brand','aria-label="Hora.biz calendar"')}
-      ${ib('fold','fold',document.body.classList.contains('rail')?L.expandSidebar:L.collapseSidebar,19)}
-    </div>
-    <nav class="side-nav">${links.slice(0,5).map(name=>navLink(name,name===ui.page,name==='Bookings'?n:0)).join('')}</nav>
-    ${ui.page==='Calendar'?`<div class="mini">${monthGrid('side')}</div>`:''}
-    <div class="side-foot">
-      ${navLink('Settings',ui.page==='Settings')}
-      ${btn(`${avatar(staff[0],36)}<span class="v"><strong>${esc(studio.owner)}</strong><small>${esc(studio.name)}</small></span>${icon('swap',17)}`,'profile','profile',`aria-label="${L.accountAndStudio}"`)}
-    </div>
-  </aside>`
-}
-function header(action=''){
-  const location=btn(`${icon('pin',17)}<span>${branches[ui.branch]}</span>${icon('down',15)}`,'locations','branch',`aria-label="${L.switchLocation}"`)
-  return `<header class="head"><h1>${ui.page}</h1>${location}<div class="grow"></div>
-    ${btn(`${icon('search',21)}<span>${L.search}</span><kbd>${navigator.platform.includes('Mac')?'⌘':'Ctrl'} K</kbd>`,'search','top-search',`aria-label="${L.search}"`)}
-    ${ib('bell','notices',L.notifications,21,requests().length?'notified':'')}${action}</header>`
-}
 function popup(anchor,html,style=''){
   const el=$('#popup')
   if(el.dataset.action===anchor.dataset.act && !el.hidden){hidePopup();return}
@@ -88,7 +62,7 @@ function popup(anchor,html,style=''){
   el.className=style
   el.innerHTML=html
   el.hidden=false
-  if(pilot)el.querySelector("button")?.focus({preventScroll:true})
+  el.querySelector("button")?.focus({preventScroll:true})
   const r=anchor.getBoundingClientRect()
   const x=r.left+el.offsetWidth>innerWidth-10?r.right-el.offsetWidth:r.left
   const y=r.bottom+el.offsetHeight+10>innerHeight?r.top-el.offsetHeight-8:r.bottom+8
@@ -111,7 +85,7 @@ function panel(title,content,footer='',style='',back=''){
   hidePopup()
   const layer=$('#layer')
   // Keep the open form (including its scroll and any unsaved edits) under a confirmation.
-  const nested=pilot&&sm.matches&&layer.open&&style==='confirm'
+  const nested=sm.matches&&layer.open&&style==='confirm'
   const el=nested?document.createElement('dialog'):layer
   const headingID=nested?'confirmation-title':'panel-title'
   if(nested){
@@ -121,22 +95,16 @@ function panel(title,content,footer='',style='',back=''){
   }
   const replacing=el.open
   const previous=replacing?(el.matches('.confirm,.menu-sheet')?'bottom':'full'):null
-  if(pilot&&replacing)for(const img of $$('.new-photo img',el))URL.revokeObjectURL(img.src)
+  if(replacing)for(const img of $$('.new-photo img',el))URL.revokeObjectURL(img.src)
   el.className=style
   el.innerHTML=`<section class="sheet"><div class="panel-head">${back?ib('back',back,L.back):''}<h2 id="${headingID}">${esc(title)}</h2>${ib('close','close',L.close,22,'dismiss')}</div>
       <div class="panel-body">${content}</div>${footer?`<footer class="panel-foot">${footer}</footer>`:''}</section>`
   if(!replacing)el.showModal()
-  if(!pilot){
-    prepareSheet(el,replacing)
-    el.querySelector('[autofocus]')?.focus()
-  }else {
-    const first=el.querySelector('[autofocus]')||el.querySelector('button')
-    if(first!==document.activeElement)first?.focus({preventScroll:true})
-    if(sm.matches)animateSheet(el,previous)
-  }
+  const first=el.querySelector('[autofocus]')||el.querySelector('button')
+  if(first!==document.activeElement)first?.focus({preventScroll:true})
+  if(sm.matches)animateSheet(el,previous)
 }
 function closePanel(onlyTop=false){
-  if(!pilot)clearSheet()
   const layer=$('#layer'),confirm=$('#confirmation')
   if(confirm){
     if(sm.matches)exitSheet(confirm,onlyTop?layer:document.body)
@@ -144,7 +112,7 @@ function closePanel(onlyTop=false){
     confirm.remove()
     if(onlyTop)return
   }
-  if(pilot&&layer.open){
+  if(layer.open){
     if(sm.matches)exitSheet(layer,document.body,!!confirm)
     for(const img of $$('.new-photo img',layer))URL.revokeObjectURL(img.src)
   }
