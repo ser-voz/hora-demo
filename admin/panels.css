@@ -7,7 +7,7 @@
 .panel-head h2{font-size:22px}
 .panel-head>.ib:first-child{margin-left:-10px}
 .dismiss{position:absolute;left:-66px;top:17px;border-radius:50%;background:var(--paper);width:46px;height:46px;box-shadow:0 3px 16px #1112}
-.panel-body{padding:24px 26px 36px;flex:1;overflow:auto;min-height:0;scrollbar-width:thin;overscroll-behavior:contain}
+.panel-body{padding:24px 26px 36px;flex:1;overflow:auto;min-height:0;overscroll-behavior:contain}
 .panel-foot,.actions{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--paper)}
 .panel-foot .spread{flex-basis:100%;font-size:16px;margin-bottom:4px}
 .panel-foot .btn,.actions .btn{height:50px;font-size:15px;flex:auto;border-radius:14px;font-weight:600}

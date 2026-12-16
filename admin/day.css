@@ -8,7 +8,7 @@
 .mast nav{margin-left:clamp(38px,5vw,97px);height:100%;gap:clamp(20px,2.55vw,50px)}
 .tab{height:100%;color:var(--mid);font-weight:500;font-size:15px;position:relative}
 .tab:hover,.tab[aria-current]{color:light-dark(#000,var(--ink))}
-.tab[aria-current]:after{content:'';position:absolute;height:3px;bottom:-1px;width:100%;background:var(--hot)}
+.tab-line{position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--hot);transform-origin:left center;pointer-events:none}
 .workspace{gap:10px;font-weight:600;padding-left:22px;margin-left:12px;border-left:1px solid var(--line)}
 .day-tools{padding:0 var(--inset);height:102px;gap:10px}
 .big-date h1{font-size:clamp(26px,2.35vw,38px);font-weight:600;letter-spacing:-.053em}

@@ -21,7 +21,7 @@
 .segmented button{font-weight:500;min-width:62px;color:var(--mid);border-radius:8px;padding:0 12px}
 .segmented button:hover{color:var(--ink)}
 .segmented button[aria-pressed=true]{color:var(--ink);background:var(--paper);box-shadow:0 1px 4px #1919271c,0 0 0 1px #19192708}
-.grid-scroll{--hour:96px;--staff:78px;--axis:76px;min-height:0;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--border) transparent;overscroll-behavior:contain}
+.grid-scroll{--hour:96px;--staff:78px;--axis:76px;min-height:0;overflow:auto;flex:1;overscroll-behavior:contain}
 .grid-scroll.compact{--hour:72px}
 .schedule{min-width:calc(var(--cols)*176px + var(--axis))}
 .week .schedule{min-width:calc(var(--cols)*132px + var(--axis))}

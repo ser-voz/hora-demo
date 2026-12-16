@@ -2,7 +2,6 @@
 .studio-view .section-page h1{font-size:clamp(27px,2.35vw,38px);font-weight:600;letter-spacing:-.05em}
 .section-sheet{display:flex;flex:1;min-height:0;background:var(--paper);margin:0 var(--inset) 22px;border-radius:19px;border:1px solid var(--border);overflow:hidden}
 .section-sheet>.empty{margin:auto}
-.section-sheet .scroller,.visit-feed{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
 .section-page h3,.studio-view .visit-sheet h3{font-size:18px}
 .studio-view .search,.studio-view .btn{border-radius:24px}
 .studio-view .search{padding-inline:16px}

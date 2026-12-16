@@ -18,9 +18,25 @@ function scopeRows(){
   return rows(locationIds(),p=>popRow(icon('pin',17)+esc(p.name),'scope:onsite:'+p.id,ui.mode==='onsite'&&ui.branch===p.id))+
     (ui.role==='manager'?'':rows(['online','at_customer'].filter(allowsMode),k=>popRow(icon(k==='online'?'system':'client',17)+modes[k],'scope:'+k,ui.mode===k)))
 }
+function mastTab(label,action,active){
+  const line=active?'<i class="tab-line" aria-hidden="true"></i>':''
+  return btn(label+line,action,'tab',active?'aria-current="page"':'')
+}
+function moveTabLine(from){
+  const line=$('#app .tab-line')
+  if(!line)return
+  const to=line.getBoundingClientRect()
+  const delta=from.left-to.left
+  if(!to.width||(!delta&&from.width===to.width))return
+  line.animate([
+    {transform:`translateX(${delta}px) scaleX(${from.width/to.width})`},
+    {transform:'none'}
+  ],{duration:motionTime.tab,easing:easeOut})
+}
 function mast(){
-  const nav=rows(['Calendar','Bookings','Clients','Services','Team'].filter(n=>visiblePages().includes(n)),n=>btn(titles[n],'nav:'+n,'tab',n===ui.page?'aria-current="page"':''))
-  const extra=btn((morePages().includes(ui.page)?titles[ui.page]:L.more)+icon('down',15),'more','tab',morePages().includes(ui.page)?'aria-current="page"':'')
+  const nav=rows(['Calendar','Bookings','Clients','Services','Team'].filter(n=>visiblePages().includes(n)),n=>mastTab(titles[n],'nav:'+n,n===ui.page))
+  const moreActive=morePages().includes(ui.page)
+  const extra=mastTab((moreActive?titles[ui.page]:L.more)+icon('down',15),'more',moreActive)
   const business=ui.mode==='onsite'&&!ui.branch?studio.name:scopeName()
   return `<div class="mast">${wordmark()}<nav>${nav}${extra}</nav><div class="grow"></div>
     ${demoButton()}${ib('search','search',L.search,21)}${ib('settings','nav:Settings',L.settings,21)}
@@ -76,6 +92,8 @@ function studioScreen(){
 }
 function render(reset=false,scroll){
   const snapshot=capturePhone()
+  // Read the moving line before replacing the header, including mid-flight on a quick second click.
+  const previousLine=!sm.matches&&!reduceMotion.matches&&$('#app .tab-line')?.getBoundingClientRect()
   const existing=$('.grid-scroll')
   const oldTop=existing?.scrollTop
   const left=existing?.scrollLeft
@@ -115,7 +133,7 @@ function render(reset=false,scroll){
   if(sm.matches){
     for(const a of $$('.people-strip .primary,.filters .active,.hours-picker [aria-pressed=true]'))a.scrollIntoView({block:'nearest',inline:'nearest'})
     animatePhone(snapshot)
-  }
+  }else if(previousLine)moveTabLine(previousLine)
 }
 function navigate(page,discard=false){
   closePanel();hidePopup()
