@@ -1,0 +1,63 @@
+/* C. A fixed heading, a wide shot and a close-up. The photos never carry text. */
+.album .cover{border-radius:0;background:none}
+.album .cover:after{content:none}
+.album .photo:active{opacity:1}
+.album .photo img{transform:none}
+.album .photo-pager{
+  position:absolute;bottom:18px;right:18px;display:flex;align-items:center;
+  border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:0 2px 12px #17161421
+}
+.album .photo-pager button{color:var(--ink)}
+.album .photo-pager button:focus-visible{outline:2px solid var(--brand);outline-offset:-4px;box-shadow:none}
+.album .photo-pager button:hover{background:var(--soft)}
+.album .show-album{display:none}
+@media(min-width:761px){
+  .album .profile{display:block;padding:34px 0 10px}
+  .album .name{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    column-gap:28px;row-gap:1px;margin-bottom:24px
+  }
+  .album .identity{grid-area:1/1/3/2}
+  .album .name h1{font-size:clamp(48px,5.1vw,68px);line-height:1.07;letter-spacing:-.065em}
+  .album .name p{margin-top:9px;font-size:clamp(15px,1.3vw,17px)}
+  .album .name .pin-link,.album .name>.meta{grid-area:1/2;margin:0;justify-self:end}
+  .album .name .open-row{grid-area:2/2;margin:0;justify-self:end}
+  .album .cover{height:clamp(296px,26vw,352px)}
+  .album .gallery{
+    display:grid;grid-template-columns:2fr 1fr;grid-template-rows:100%;gap:12px;isolation:isolate;
+    overflow:clip;scroll-snap-type:none;touch-action:pan-y pinch-zoom
+  }
+  /* With an isolated gallery, the fading photos add up to one opaque image per column. */
+  .album .photo{
+    grid-area:1/1;border-radius:22px;touch-action:pan-y pinch-zoom;
+    mix-blend-mode:plus-lighter;transition:none
+  }
+  .album .photo:nth-child(even){grid-column:2}
+  .album .photo img[src$="studio-wide.webp"]{object-position:right center}
+  .album .photo[inert]{opacity:0}
+  .album .show-album{display:flex;align-items:center;gap:9px;font-size:14px}
+  .album .expand>svg,.album .counter-text{display:none}
+}
+@media(min-width:761px) and (max-width:920px){
+  .album .photo-pager{right:12px;bottom:12px}
+  .album .show-album{display:none}
+  .album .expand>svg{display:block}
+  .album .expand{width:44px}
+}
+@media(max-width:760px){
+  .album .identity{grid-area:2/1/3/-1;margin:10px 0 0;color:var(--ink)}
+  .album .name h1{font-size:clamp(34px,10vw,46px);letter-spacing:-.06em;line-height:1.08}
+  .album .name p{margin-top:7px;color:var(--muted)}
+  .album .name .open-row{grid-area:3/1/4/-1;margin:0 0 8px;color:var(--muted);font-size:14px}
+  .album .name .open-row:focus-visible{outline-color:var(--brand)}
+  .album .name .open{color:var(--ink)}
+  .album .name .open i{background:var(--positive)}
+  .album .cover{grid-area:4/1/5/-1;min-height:clamp(224px,65vw,336px);margin-inline:0;border-radius:18px}
+  .album .photo img[src$="studio-wide.webp"]{object-position:78% center}
+  .album .photo-pager{right:12px;bottom:12px}
+  .album .sections{grid-row:5;margin-top:7px}
+}
+@media(max-width:760px) and (hover:none){
+  .album .photo-pager .circle{display:none}
+  .album .photo-pager .expand{padding-inline:14px}
+}

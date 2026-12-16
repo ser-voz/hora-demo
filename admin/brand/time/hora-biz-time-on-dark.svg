@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="96" viewBox="-2 0 416 96" role="img" aria-label="hora.biz">
+  <title>hora.biz</title>
+  <defs>
+    <linearGradient id="major">
+      <stop offset="0" stop-color="#ff6601"/><stop offset="0.495" stop-color="#ff6601"/><stop offset="0.5" stop-color="#ff5301"/><stop offset="1" stop-color="#ff5301"/>
+    </linearGradient>
+    <linearGradient id="left" x1="190" y1="725" x2="434" y2="732" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5600"/><stop offset="0.5" stop-color="#ff5902"/><stop offset="1" stop-color="#ff5e02"/>
+    </linearGradient>
+    <linearGradient id="leftTop" x1="190" y1="725" x2="434" y2="732" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7218"/><stop offset="0.5" stop-color="#ff7a1b"/><stop offset="1" stop-color="#ff801e"/>
+    </linearGradient>
+    <linearGradient id="right" x1="576" y1="647" x2="811" y2="271" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5d00"/><stop offset="0.5" stop-color="#ff6501"/><stop offset="1" stop-color="#ff6b02"/>
+    </linearGradient>
+    <linearGradient id="rightTop" x1="576" y1="647" x2="811" y2="271" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7b17"/><stop offset="0.5" stop-color="#ff841e"/><stop offset="1" stop-color="#ff851f"/>
+    </linearGradient>
+    <clipPath id="inner"><circle r="277.45" cx="512.45" cy="510.7"/></clipPath>
+  </defs>
+  <g transform="translate(48 48) scale(.145454545)">
+    <g transform="translate(-512.45 -510.7)">
+      <path fill="#ff8000" fill-opacity=".225" d="M711.8031 343.6997L718.1728 338.3784A268 268 0 1 0 329.6335 706.1179L335.2969 700.0503A259.7 259.7 0 0 1 711.8031 343.6997Z"/>
+      <path fill="#ff6601" d="M303.2 732.9452A305.65 305.65 0 1 1 770.94 347.0109Q761.7 375.42 747.74 400.1717A259.7 259.7 0 1 0 360.58 720.8286Q328.73 729.4 303.2 732.9452ZM812.92 454.24A305.55 305.55 0 0 1 542.16 814.4L580.58 771.98V760.03A259.73 259.73 0 0 0 772.2 515.44Q795.59 484.1 812.92 454.24Z"/>
+      <path fill="#ff5201" clip-path="url(#inner)" d="M303.2 732.9452A305.65 305.65 0 1 1 770.94 347.0109Q761.7 375.42 747.74 400.1717A259.7 259.7 0 1 0 360.58 720.8286Q328.73 729.4 303.2 732.9452ZM812.92 454.24A305.55 305.55 0 0 1 542.16 814.4L580.58 771.98V760.03A259.73 259.73 0 0 0 772.2 515.44Q795.59 484.1 812.92 454.24Z"/>
+    </g>
+    <g>
+      <rect x="-8.9" y="-242.5" width="17.8" height="53.9" rx="8.9" fill="url(#major)" transform="rotate(0)"/>
+      <rect x="-6.05" y="-238.55" width="12.1" height="43.1" rx="6.05" fill="#ff5302" transform="rotate(30)"/>
+      <rect x="-6.05" y="-238.55" width="12.1" height="43.1" rx="6.05" fill="#ff5302" transform="rotate(60)"/>
+      <rect x="-6.05" y="-238.55" width="12.1" height="43.1" rx="6.05" fill="#ff5302" transform="rotate(120)"/>
+      <rect x="-6.05" y="-238.55" width="12.1" height="43.1" rx="6.05" fill="#ff5302" transform="rotate(150)"/>
+      <rect x="-6.05" y="-238.55" width="12.1" height="43.1" rx="6.05" fill="#ff5302" transform="rotate(210)"/>
+      <rect x="-6.05" y="-238.55" width="12.1" height="43.1" rx="6.05" fill="#ff5302" transform="rotate(240)"/>
+      <rect x="-8.95" y="-242.55" width="17.9" height="51.35" rx="8.95" fill="url(#major)" transform="rotate(270) scale(-1 1)"/>
+      <rect x="-6.05" y="-238.55" width="12.1" height="43.1" rx="6.05" fill="#ff5302" transform="rotate(300)"/>
+      <rect x="-6.05" y="-238.55" width="12.1" height="43.1" rx="6.05" fill="#ff5302" transform="rotate(330)"/>
+    </g>
+    <g transform="translate(-512.45 -510.7)">
+      <path fill="url(#left)" d="M209.7 600.3C159.15 693.8 161.1 794.6 293.9 794.6C339.9 794.6 390.2 779.63 443.9 756.82L453.1 702.6C399 728.4 338.85 750.6 292.6 750.6C195.6 750.6 185.8 681.9 209.7 600.3Z"/>
+      <path fill="url(#leftTop)" d="M209.7 600.3C172.475 687.85 178.35 772.6 293.25 772.6C339.375 772.6 394.6 754.015 448.5 729.71L453.1 702.6C399 728.4 338.85 750.6 292.6 750.6C195.6 750.6 185.8 681.9 209.7 600.3Z"/>
+      <path fill="url(#right)" d="M560.18 633.6C701 526.4 795.35 396.54 795.35 304.84C795.35 234.87 744.21 212.34 653.1 220.72C756.4 184.9 839.45 223.7 839.45 311.93C839.45 417.29 717.83 585.05 568.3 682.87Z"/>
+      <path fill="url(#rightTop)" d="M560.18 633.6C701 526.4 795.35 396.54 795.35 304.84C795.35 234.87 744.21 212.34 653.1 220.72C750.305 198.62 817.4 229.285 817.4 308.385C817.4 406.915 709.415 555.725 564.24 658.235Z"/>
+    </g>
+    <path fill="#ff5402" d="M-17.82 44.02H17.82L51.665 252.96L.34 311.77L-51.135 252.96Z"/>
+    <path fill="#ff6502" d="M-17.82 44.02H.35L.69 311.77L-51.135 252.96Z"/>
+    <g transform="translate(-512.45 -510.7)">
+      <path fill="#ff6601" d="M384.41 429.75C380.1 426.05 384.1 418.6 389.69 421.05L501.91 479.2Q510.04 476.94 519.02 478.17L670.11 357.17C675.29 353.34 682.13 359.33 677.59 364.65L546.4 505.93L546.25 513.19L530.91 542.58H493.14L478.61 514.18L478.43 509.71Z"/>
+      <path fill="#ff871f" d="M383.54 424.5Q384.97 419.03 389.69 421.05L501.91 479.2Q510.04 476.94 519.02 478.17L670.11 357.17Q674.2 354.23 677.95 358.73L487.78 531.68L478.61 514.18L478.43 509.71L487.9 492.45Z"/>
+    </g>
+  </g>
+<g transform="translate(0 2) scale(1.16)">
+  <g transform="translate(96 0)" fill="#fffdf8">
+    <path d="M0 68V15.8L12.6 8.5v23.3c2.6-4.2 7.1-6.6 12.8-6.6 9.4 0 15.1 6.4 15.1 16.8v26H27.9V44c0-5-2.5-8-7.1-8-5 0-8.2 3.5-8.2 9V68Z"/>
+    <path fill-rule="evenodd" d="M67.3 25c13.25 0 22.6 9.2 22.6 22S80.55 69 67.3 69s-22.6-9.2-22.6-22S54.05 25 67.3 25Zm0 10.7c-5.9 0-10.1 4.6-10.1 11.3s4.2 11.3 10.1 11.3S77.4 53.7 77.4 47 73.2 35.7 67.3 35.7Z"/>
+    <path d="M94.6 68V26h12.2v8c2.6-5.6 7.5-8.7 13.7-8.7h1.7v12.3h-3.3c-7.4 0-11.7 4.1-11.7 12.2V68Z"/>
+    <path fill-rule="evenodd" d="M124.8 56.5c0-7.6 5.3-12.2 15.4-13.5l11.1-1.4v-1.1c0-4-2.5-6.2-7-6.2-4.2 0-7.1 1.9-8.1 5.4L125.5 37c2-7.6 9.2-12 19.4-12 11.9 0 18.7 5.8 18.7 16.3V68h-11.9v-5.1c-2.5 3.9-7.2 6.1-13.2 6.1-8.3 0-13.7-4.8-13.7-12.5Zm26.5-7.2-8.1 1.2c-4.1.6-6.1 2.2-6.1 5.1 0 2.7 2.2 4.4 5.8 4.4 4.9 0 8.4-3.4 8.4-8.3Z"/>
+  </g>
+  <circle cx="270.9" cy="62.8" r="5.85" fill="#ff6601"/>
+  <g transform="translate(282 19.04) scale(0.72)" fill="#fffdf8">
+    <path fill-rule="evenodd" d="M0 68V14.3l10-5.8v23.8c3-4.6 8.2-7.3 14.5-7.3 11.6 0 20 9.2 20 22s-8.4 22-20 22c-6.5 0-11.8-2.7-14.8-7.6V68Zm22.1-34.3c-7.1 0-12.4 5.5-12.4 13.3s5.3 13.3 12.4 13.3S34.4 54.8 34.4 47s-5.2-13.3-12.3-13.3Z"/>
+    <path d="M50 26h10v42H50Z"/>
+    <circle cx="55" cy="13.7" r="6.3"/>
+    <path d="M66.4 26h34.7v7.3L79.2 59.6h22.6V68H65.7v-7.4l22-26.2H66.4Z"/>
+  </g>
+</g>
+</svg>

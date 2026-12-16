@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hora.biz · Demo</title>
+  <link rel="icon" type="image/svg+xml" href="admin/brand/orbit/hora-biz-orbit-mark.svg">
+  <style>
+    @font-face{font-family:Inter;src:url("fonts/Inter-Regular.ttf");font-display:swap}
+    @font-face{font-family:Inter;src:url("fonts/Inter-SemiBold.ttf");font-weight:600;font-display:swap}
+    :root{--paper:#f7f7f4;--card:white;--ink:#20201e;--sub:#64645f;--line:#e5e5e0;--accent:#ff501c}
+    @media(prefers-color-scheme:dark){
+      :root{color-scheme:dark;--paper:#101011;--card:#1b1b1d;--ink:#f7f6f3;--sub:#bbb9b6;--line:#333335;--accent:#ff7141}
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);display:grid;place-items:center;min-height:100svh;font:16px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+    main{width:min(890px,100% - 48px);padding:48px 0}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+    header img{width:145px;display:block}
+    header span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+    header span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+    nav{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    a{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);color:inherit;text-decoration:none;touch-action:manipulation}
+    a img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover;border-bottom:1px solid var(--line)}
+    a:first-child img{object-position:top}
+    .label{padding:22px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    strong{font-size:24px;letter-spacing:-.045em;font-weight:600;line-height:1.2}
+    small{display:block;font-size:14px;color:var(--sub);margin-top:5px}
+    svg{width:42px;height:42px;flex:none;border-radius:50%;background:var(--ink);color:var(--card);padding:10px}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+    @media(prefers-reduced-motion:no-preference){a,svg{transition:transform .22s ease-out,background .22s,border-color .22s}}
+    @media(hover:hover){a:hover{transform:translateY(-3px);border-color:var(--accent)}a:hover svg{background:var(--accent);color:#171716}}
+    a:active{transform:scale(.985)}
+    p{margin:23px 0 0;color:var(--sub);font-size:13px;text-align:center}
+    @media(max-width:740px){
+      main{width:min(440px,100% - 36px);padding:32px 0}nav{grid-template-columns:1fr;gap:16px}
+      header{margin-bottom:18px}header img{width:130px}a{border-radius:18px}
+      a img{height:clamp(116px,22svh,209px)}.label{padding:16px 18px}strong{font-size:21px}small{font-size:13px}
+      svg{width:38px;height:38px;padding:9px}p{margin:20px auto 0;max-width:30ch;text-wrap:balance}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <picture>
+        <source media="(prefers-color-scheme:dark)" srcset="admin/brand/orbit/hora-biz-orbit-on-dark.svg">
+        <img alt="Hora.biz" src="admin/brand/orbit/hora-biz-orbit.svg">
+      </picture>
+      <span>Demo</span>
+    </header>
+    <nav aria-label="Choose a demo">
+      <a href="admin/">
+        <img src="calendar.webp" alt="">
+        <div class="label">
+          <div><strong>Admin</strong><small>Calendar, clients and services</small></div>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </div>
+      </a>
+      <a href="booking/">
+        <img src="booking/gallery/balayage.webp" alt="">
+        <div class="label">
+          <div><strong>Online booking</strong><small>Business page and appointments</small></div>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </div>
+      </a>
+    </nav>
+    <p>Use sample details. No real bookings or messages are sent.</p>
+  </main>
+</body>
+</html>

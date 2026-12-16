@@ -1,0 +1,98 @@
+/* Shared controls and portfolio grid, then the panorama in B. */
+:is(.split,.panorama,.overview) .photo-pager{
+  position:absolute;bottom:24px;right:24px;z-index:1;display:flex;align-items:center;
+  border:1px solid #ffffff3d;border-radius:36px;color:#fff;background:#14100cc7;overflow:hidden
+}
+.split .photo-pager{right:16px;bottom:16px;border:none;background:#14100cb8}
+.split .photo-pager .expand{min-width:44px;padding:0 4px}
+.photo-pager .circle,.photo-pager .expand{
+  position:static;border:none;width:44px;height:44px;box-shadow:none;background:none;color:inherit;border-radius:0
+}
+.photo-pager .expand{width:auto;padding:0 7px;gap:12px}
+.counter-text{font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.photo-pager button:focus-visible{outline-offset:-4px}
+.work-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.work-grid .work-image{grid-column:span 2;aspect-ratio:1.18;border-radius:14px}
+.work-grid .work-image:first-child:nth-last-child(3n+2),
+.work-grid .work-image:nth-child(2):nth-last-child(3n+1){grid-column:span 3;aspect-ratio:1.55}
+.work-grid .work-image:first-child:nth-last-child(3n+1){grid-column:span 6;aspect-ratio:2.15}
+.photo-steps{display:none}
+:is(.panorama,.overview) .photo:active{opacity:1}
+:is(.panorama,.overview) .photo img{transform:none;transition:none}
+@media(hover:hover){
+  :is(.split,.panorama,.overview) .photo-pager button:hover{background:#ffffff29;color:white}
+}
+@media(min-width:761px){
+  .panorama .profile{
+    --name-start:clamp(30px,4vw,62px);--name-width:42%;--text-end:calc(var(--name-start) + var(--name-width));
+    grid-template-columns:minmax(0,1fr);gap:0;isolation:isolate;margin-top:26px;padding:0;
+    border-radius:26px;overflow:hidden;min-height:clamp(376px,35vw,458px)
+  }
+  .panorama .cover{grid-area:1/1;align-self:stretch;height:auto;border-radius:0}
+  /* Keep a contrast floor over the entire copy column, including during a swipe. */
+  .panorama .cover:after{
+    background:linear-gradient(90deg,
+      #100c09b3,#100c09ac calc(var(--text-end) - 10%),#100c09a1 var(--text-end),
+      #100c0952 58%,#100c0913 69%,#100c0900 78%)
+  }
+  .panorama .name{
+    grid-area:1/1;z-index:1;pointer-events:none;align-self:center;
+    margin:30px 0 34px var(--name-start);width:var(--name-width);color:white;gap:18px
+  }
+  .panorama .name>*{max-width:100%;overflow-wrap:anywhere}
+  .panorama .name h1{font-size:clamp(66px,6.4vw,88px);line-height:.96;letter-spacing:-.065em}
+  .panorama .name p{color:white;font-size:clamp(15px,1.3vw,18px);margin-top:18px}
+  .panorama .name button{pointer-events:auto}
+  .panorama .name button:active{opacity:.93}
+  .panorama .name button:focus-visible{outline-color:white}
+  .panorama .name .open-row,.panorama .name .open{color:white}
+  .panorama .name .open i{background:#7edfa8}
+  .panorama .pin-link{color:white;background:#100a0833;border-color:#ffffff73}
+  .panorama .pin-link svg,.panorama .branch-total{color:white}
+  .panorama .pin-link:hover{background:#0006;border-color:white}
+  .panorama .section-bar{margin-top:8px}
+}
+@media(max-width:760px){
+  .split .photo-pager{bottom:12px;right:12px}
+  :is(.panorama,.overview) .cover{min-height:clamp(265px,83vw,388px)}
+  :is(.panorama,.overview) .photo img[src$="studio-wide.webp"]{object-position:78% center}
+  :is(.panorama,.overview) .cover:after{content:none}
+  :is(.panorama,.overview) .photo-pager{
+    bottom:4px;right:calc(var(--gutter) - 6px);background:none;border:0;overflow:visible
+  }
+  :is(.panorama,.overview) .photo-pager .circle:not(:only-child){display:none}
+  :is(.panorama,.overview) .photo-pager button{
+    position:relative;background:none;color:white;isolation:isolate;padding:0 15px;gap:6px
+  }
+  :is(.panorama,.overview) .photo-pager button:before{
+    content:'';position:absolute;inset:9px 6px;border-radius:8px;background:#121210b8;z-index:-1
+  }
+  :is(.panorama,.overview) .photo-pager svg{width:13px;height:13px}
+  :is(.panorama,.overview) .counter-text{font-size:11px;letter-spacing:0}
+  .photo-steps{
+    position:absolute;bottom:24px;left:var(--gutter);display:flex;gap:5px;
+    pointer-events:none;filter:drop-shadow(0 1px 2px #0007)
+  }
+  .photo-steps i{
+    width:13px;height:4px;background:#ffffff82;border-radius:2px;
+    box-shadow:0 0 0 1px #0004;transition:width .26s ease,background-color .26s ease
+  }
+  .photo-steps .current{background:white;width:29px}
+  :is(.panorama,.overview) .identity{
+    grid-area:3/1/4/-1;align-self:start;color:var(--ink);margin:21px 0 0
+  }
+  :is(.panorama,.overview) .name h1{font-size:clamp(34px,10.8vw,49px);letter-spacing:-.06em;line-height:1.06}
+  :is(.panorama,.overview) .name p{color:var(--muted);margin-top:8px}
+  :is(.panorama,.overview) .name .open-row{grid-area:4/1/5/-1;color:var(--muted);margin:0;font-size:14px}
+  :is(.panorama,.overview) .name .open-row:focus-visible{outline-color:var(--brand)}
+  :is(.panorama,.overview) .name .open{color:var(--ink)}
+  :is(.panorama,.overview) .name .open i{background:var(--positive)}
+  :is(.panorama,.overview) .sections{grid-row:5}
+  .work-grid{gap:6px}
+  .work-grid .work-image{aspect-ratio:.87;border-radius:11px}
+  .work-grid .work-image:first-child:nth-last-child(3n+2),
+  .work-grid .work-image:nth-child(2):nth-last-child(3n+1){aspect-ratio:1.05}
+  .business>.columns{margin-top:18px}
+  /* The sticky navigation already names this section on the small layout. */
+  .business #services>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

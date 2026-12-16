@@ -1,0 +1,127 @@
+@media(max-width:760px){
+ .studio-view{--side:0px;--inset:16px;--bottom:calc(68px + env(safe-area-inset-bottom));--phone-pad:max(16px,calc((100% - 540px)/2))}
+ .studio-view main{background:var(--paper)}
+ .studio-view .mast{border:none;height:64px;gap:4px;padding-inline:16px}
+ .mast .wordmark{width:124px}
+ .mast .queue{display:flex;gap:5px;padding:0 6px}
+ .mast .queue b{min-width:20px;font-size:12px;height:20px}
+ .mast>.primary{margin-left:4px;width:40px;height:40px}
+ .studio-view .bottom .nav-item{font-weight:500;gap:6px}
+ .studio-view .bottom .nav-item .icon{height:22px;width:22px}
+ .studio-view .bottom .badge{top:7px}
+ .studio-view .mobile-dates{padding-top:0;position:relative;z-index:1}
+ .studio-view .mobile-month{font-size:19px;font-weight:600;min-height:40px}
+ .studio-view .mobile-dates .text-btn{font-size:13px;color:var(--mid)}
+ .studio-view .week-strip{margin:4px 0 9px}
+ .studio-view .week-strip button{height:60px}
+ .studio-view .week-strip strong{font-size:17px}
+ .studio-view .week-strip .picked{background:#e24a20}
+ .studio-view .people-strip{padding-inline:15px;padding-bottom:13px}
+ .studio-view .people-strip .btn{height:39px;font-size:14px}
+ .studio-view .agenda{max-width:540px;margin-top:0;padding:0 15px}
+ .studio-view .earlier{margin:0 0 0 2px}
+ .studio-view .now-divider{margin:12px 0;gap:8px;color:var(--accent)}
+ .studio-view .now-divider span{height:1px;background:#ff8664;position:relative;margin-left:7px}
+ .studio-view .now-divider span:before{content:'';display:block;position:absolute;height:7px;width:7px;background:#ef5529;left:0;top:-3px;border-radius:50%}
+ .agenda .phone-event{display:grid;align-items:start;grid-template-columns:72px minmax(0,1fr);gap:10px;border:none;padding:0 0 9px;width:100%;background:transparent;text-align:left}
+ .phone-time{padding-top:11px;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+ .phone-time strong{font-size:14px;letter-spacing:-.03em}
+ .phone-time small{font-size:12px}
+ .phone-card{display:flex;flex-direction:column;align-items:stretch;position:relative;gap:1px;background:color-mix(in srgb,var(--tint) 80%,var(--paper));border-radius:12px;color:var(--shade);overflow:hidden;padding:11px 14px 12px;min-width:0;overflow-wrap:anywhere;font-size:14px}
+ .phone-card strong{font-size:16px;letter-spacing:-.026em}
+ .phone-card:before{content:'';position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--spot)}
+ .phone-card.done{opacity:.85}
+ .phone-card.blocked{color:var(--mid);background:repeating-linear-gradient(135deg,var(--soft) 0 5px,var(--line) 5px 6px)}
+ .phone-card.request{border:1px dashed var(--spot);background:color-mix(in srgb,var(--tint) 40%,var(--paper))}
+ .phone-card.request:before{display:none}
+ .phone-card .assigned{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;margin-top:8px}
+ .phone-event.marked .phone-card{box-shadow:inset 0 0 0 1.5px var(--shade)}
+ .studio-view .agenda-row.free{margin:0 0 9px;background:var(--paper);border:1px dashed var(--border);font-size:14px;min-height:48px}
+ .studio-view .agenda-row.free>.icon:last-child{display:inline-flex}
+ .studio-view .day-tools{min-height:66px;height:auto;flex-wrap:wrap;margin:0;padding:10px var(--inset);gap:6px}
+ .section-page .day-tools>.primary{width:40px;height:40px;padding:0}
+ .section-page .day-tools>.primary span{display:none}
+ .studio-view .section-page h1{font-size:26px}
+ .section-page .day-tools .back-link{font-size:17px;font-weight:600;min-height:42px}
+ .section-sheet{margin:0;border:none;border-radius:0}
+ .queue-filters{order:5;flex-basis:100%;gap:0;overflow:auto;scrollbar-width:none;margin:2px 0 0;padding:0 0 1px}
+ .queue-filters button{padding:0 11px;white-space:nowrap;height:38px;border-radius:22px;font-size:14px;gap:6px}
+ .queue-filters button[aria-pressed=true]{color:var(--paper);background:var(--ink);box-shadow:none}
+ .queue-filters small{font-size:11px;min-width:18px}
+ .section-sheet .booking-list{padding:12px 15px 24px;background:var(--surface);border-top:1px solid var(--line)}
+ .queue-entry{border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
+ .queue-entry+.queue-entry{margin-top:10px}
+ .queue-entry .booking-item{padding:16px 16px 13px;gap:5px}
+ .queue-entry .booking-item h3{font-size:17px}
+ .quick-actions{padding:0 16px 15px;display:flex;gap:8px}
+ .quick-actions .btn{flex:1;height:44px;font-size:14px;padding-inline:10px}
+ .quick-actions .primary{flex:1.5}
+ .section-sheet .names{padding:6px var(--inset) 0;border:none;width:100%}
+ .section-sheet .person-choice{padding:14px 0;border-radius:0;margin:0}
+ .section-sheet .person-choice strong{font-size:16px}
+ .section-sheet .person-choice.active{background:none}
+ .section-sheet .client-page{padding-inline:var(--phone-pad)}
+ .bio{padding:10px 0 28px}
+ .bio .guest{border:0;gap:12px;padding-bottom:21px;flex-wrap:wrap}
+ .bio .guest h2{font-size:24px}
+ .bio .guest .btn{width:100%;height:44px;margin-top:5px}
+ .bio .guest .btn span{display:block}
+ .client-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}
+ .client-tabs button{height:44px;font-size:15px;font-weight:500;color:var(--mid);border-bottom:2px solid transparent}
+ .client-tabs [aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
+ .profile-body{padding:21px 0}
+ .profile-body:not(.notes-open) .about,.profile-body.notes-open .visit-feed{display:none}
+ .client-visit .visit-row{gap:10px;flex-wrap:nowrap}
+ .client-visit .visit-row .v{min-width:0;flex:1}
+ .client-visit .status{font-size:11px;padding:5px 7px}
+ .client-visit .date-tile{min-width:42px;font-size:11px}
+ .client-visit .v small{font-size:12px}
+ .visit-feed h3{font-size:17px;margin:22px 0 9px}
+ .about dl{grid-template-columns:42% 1fr;gap:12px 8px}
+ .section-sheet .filters{width:100%;border:none;padding:2px 14px 13px}
+ .section-sheet .filter{font-size:14px;gap:8px;padding-inline:14px;min-height:39px}
+ .section-sheet .filter.active{background:var(--ink);color:var(--paper)}
+ .section-sheet .directory{padding:4px var(--inset) 24px}
+ .section-sheet .directory .search{max-width:none}
+ .section-sheet .group-heading{margin-top:20px}
+ .section-sheet .group-heading h3{font-size:17px}
+ .section-sheet .group-heading .ib{width:36px;height:36px}
+ .offering{grid-template-columns:minmax(0,1fr) auto 56px 16px;gap:8px;font-size:15px}
+ .offering>span{font-size:13px}
+ .section-sheet .team-row{grid-template-columns:44px minmax(0,1fr);gap:0 13px;border:none;padding:16px 0}
+ .section-sheet .team-row .avatar{width:44px;height:44px;grid-row:span 2}
+ .section-sheet .team-row .v:nth-of-type(2){display:flex;flex-direction:row;gap:6px;color:var(--mid);font-size:12px;margin-top:4px;flex-wrap:wrap}
+ .section-sheet .team-row .v:nth-of-type(2) strong{font-weight:400}
+ .section-sheet .team-row .v:nth-of-type(2) small,.section-sheet .team-row>.icon,.roster-row>.btn span{display:none}
+ .section-sheet .team-row .v:first-of-type strong{font-size:16px}
+ .roster-row{gap:12px}
+ .roster-row>.btn{width:44px;height:44px;flex:none;padding:0}
+ .roster-row>.btn .icon{width:19px;height:19px}
+ .studio-view #layer .sheet{border-radius:22px 22px 0 0}
+ .studio-view #layer.full .sheet{border-radius:0}
+ .studio-view #layer:is(.confirm,.omni) .sheet{border-radius:20px}
+ .studio-view #layer.visit-sheet .panel-body{padding:16px 19px 26px}
+ .visit-sheet .guest{gap:10px}
+ .visit-sheet .guest .avatar{width:46px;height:46px}
+ .visit-sheet .guest h2{font-size:20px}
+ .visit-sheet .appointment-date{margin-top:18px}
+ .visit-sheet .appointment-date .deadline{flex-basis:100%;margin:0;justify-content:flex-start}
+ .visit-sheet .appointment-date .v{flex:1;font-size:13px;min-width:0}
+ .visit-sheet .appointment-date h2{white-space:nowrap;font-size:clamp(16px,5vw,21px)}
+ .studio-view .bottom .nav-item[aria-current] .icon{color:inherit}
+ .studio-view .visit-sheet .appointment-date .v>strong{font-weight:500}
+ .visit-sheet .visit-section{padding-block:18px}
+ .visit-sheet .visit-section h3{margin-bottom:10px;font-size:17px}
+ .visit-sheet .contact-copy{min-height:40px}
+ .studio-view .panel-foot .btn{min-height:48px}
+ .studio-view .times .btn{border-radius:12px}
+}
+@media(max-width:379px){
+ .queue-filters button{padding-inline:8px;font-size:13px}
+ .visit-sheet .guest h2{font-size:17px}
+ .visit-sheet .appointment-date h2{font-size:18px}
+ .quick-actions .btn{font-size:13px}
+ .phone-card{padding-left:12px;padding-right:10px}
+ .studio-view .mobile-month{font-size:17px}
+ .studio-view .mobile-dates .text-btn{padding-inline:4px}
+}

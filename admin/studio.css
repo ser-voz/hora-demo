@@ -1,0 +1,139 @@
+/* The white work surface stays in the same place as the calendar. */
+.studio-view .section-page h1{font-size:clamp(27px,2.35vw,38px);font-weight:600;letter-spacing:-.05em}
+.section-sheet{display:flex;flex:1;min-height:0;background:var(--paper);margin:0 var(--inset) 22px;border-radius:19px;border:1px solid var(--border);overflow:hidden}
+.section-sheet>.empty{margin:auto}
+.section-sheet .scroller,.visit-feed{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.section-page h3,.studio-view .visit-sheet h3{font-size:18px}
+.studio-view .search,.studio-view .btn{border-radius:24px}
+.studio-view .search{padding-inline:16px}
+.studio-view .status.confirmed{background:var(--success-tint);color:var(--success-ink)}
+.studio-view .status.request{background:var(--warm-tint);color:var(--warm-ink)}
+.studio-view .status{padding:5px 10px;border-radius:18px}
+.studio-view .initial{background:color-mix(in srgb,var(--tint) 75%,var(--paper))}
+.studio-view .ib:hover,.section-sheet .directory-row:hover,.section-sheet .person-choice:hover{background:var(--soft)}
+.studio-view .deadline{display:inline-flex;align-items:center;gap:7px;color:var(--warm-ink)}
+.queue-filters{display:flex;align-items:center;gap:3px;margin-left:26px}
+.queue-filters button{padding:0 16px;border-radius:23px;height:40px;font-weight:500;color:var(--mid)}
+.queue-filters button:hover{background:var(--selected)}
+.queue-filters button[aria-pressed=true]{color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--border)}
+.queue-filters small{background:var(--warm-tint);border-radius:20px;font-weight:600;color:var(--warm-ink);font-size:12px;min-width:20px;padding:2px 5px}
+.section-sheet .booking-list{flex:0 0 clamp(330px,31%,480px);padding:14px;background:var(--paper)}
+.queue-entry .booking-item{border:0;box-shadow:none;gap:7px;margin:0;padding:21px;border-radius:13px}
+.queue-entry{position:relative}
+.queue-entry+.queue-entry{margin-top:6px}
+.queue-entry .row{color:var(--mid);font-size:14px}
+.queue-entry .booking-item strong{font-size:15px}
+.queue-entry .spread>.icon{color:#8b8983}
+.queue-entry .booking-item:hover{background:var(--soft)}
+.queue-entry .booking-item.active{background:var(--selected);box-shadow:none;border:none}
+.visit-column{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center}
+.visit-column .actions{justify-content:flex-end;padding:18px clamp(26px,4vw,70px);width:100%}
+.visit-column .actions .btn{flex:0 0 auto;min-width:130px;height:46px;padding-inline:24px}
+.studio-visit{width:100%;padding:clamp(24px,3vw,48px) clamp(26px,4vw,70px) 36px;max-width:980px}
+.guest{display:flex;align-items:center;gap:16px;overflow-wrap:anywhere}
+.guest>:last-child{margin-left:auto}
+.guest h2{font-size:26px;letter-spacing:-.04em;font-weight:600}
+.inline-link{color:var(--mid);font-weight:500;justify-content:flex-start;gap:5px;min-height:26px}
+.inline-link:hover{text-decoration:underline;text-underline-offset:4px}
+.appointment-date{margin-top:28px;display:flex;align-items:center;gap:16px;border-radius:15px;padding:18px 22px;background:var(--soft);flex-wrap:wrap}
+.appointment-date .deadline{margin-left:auto}
+.studio-view .visit-sheet .appointment-date .v{flex:1;min-width:0}
+.studio-view .visit-sheet .appointment-date .deadline{flex-basis:100%}
+.appointment-date h2{font-size:24px;letter-spacing:-.038em}
+.date-square{display:grid;place-items:center;padding:6px 0 7px;line-height:1.2;width:54px;border:1px solid var(--border);border-radius:11px;background:var(--paper)}
+.date-square span,.studio-view .date-tile small{color:var(--accent);font-size:12px;text-transform:uppercase;font-weight:600;letter-spacing:.04em}
+.date-square strong{font-size:23px}
+.visit-section{padding:24px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.visit-section:last-child{border:0}
+.visit-section h3{margin:0 0 13px}
+.service-info,.contact-grid,.contact-copy{display:flex;align-items:center;gap:16px;font-size:15px}
+.service-info{justify-content:space-between}
+.service-info>.v{gap:6px}
+.service-info>.v>small{padding-left:19px}
+.contact-grid{gap:10px 42px;flex-wrap:wrap}
+.contact-copy{gap:10px;text-align:left;min-height:32px}
+.contact-copy .icon{color:var(--mid)}
+.contact-copy:hover .icon{color:var(--hot)}
+.visit-sheet .appointment-date{padding:16px;gap:12px}
+.visit-sheet .appointment-date h2{font-size:20px}
+.visit-sheet .appointment-date .deadline{margin-left:66px}
+.visit-sheet .guest h2{font-size:21px}
+.visit-sheet .service-info{display:grid;grid-template-columns:1fr auto;gap:14px}
+.visit-sheet .service-info>.row{grid-row:2}
+.visit-sheet .service-info>strong{align-self:start}
+.visit-sheet .contact-grid{display:grid;gap:6px}
+.visit-sheet .contact-copy{justify-content:space-between}
+.studio-view .inbox-preview>.text-btn{margin:10px auto 0;width:100%}
+.studio-view .panel-foot .primary,.studio-view .panel-foot .btn{border-radius:25px}
+.studio-view .panel-foot .times .btn{border-radius:12px}
+
+/* Client directory */
+.section-sheet .names{width:clamp(278px,25%,378px);padding:20px 15px 0}
+.section-sheet .person-choice{gap:13px;padding:14px 12px;margin-bottom:2px}
+.section-sheet .person-choice.active{background:var(--selected)}
+.section-sheet .person-choice strong{font-size:15px}
+.section-sheet .client-page{display:block;background:var(--paper)}
+.bio{padding:32px clamp(26px,3vw,52px);max-width:1220px;margin:0 auto;overflow-wrap:anywhere}
+.bio .guest{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.bio .guest h2{font-size:28px}
+.bio .guest small{font-size:15px}
+.profile-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(208px,32%);gap:clamp(22px,3vw,52px);padding:28px 0}
+.about{border-left:1px solid var(--line);padding-left:clamp(18px,2.4vw,44px)}
+.about dl{margin:20px 0 16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.about dt{font-size:13px;color:var(--mid);margin-top:16px}
+.about dd{margin:2px 0 0;font-weight:500}
+.about .note p{margin-top:4px;line-height:1.55}
+.visit-feed h3{margin:30px 0 13px}
+.visit-feed h3:first-child{margin-top:0}
+.client-visit .visit-row{border:0;border-radius:0;margin:0;border-bottom:1px solid var(--line);padding:14px 0;gap:16px}
+.client-visit .visit-row:hover{background:var(--soft)}
+.client-visit .date-tile{background:var(--soft)}
+.client-visit .v{gap:4px;font-size:15px}
+.client-visit .status{font-size:12px}
+.client-visit:last-child .visit-row{border:none}
+
+/* Catalog and roster */
+.section-sheet .filters{width:clamp(220px,19%,302px);padding:24px 16px}
+.section-sheet .filters h4{font-size:17px;padding:9px 14px 20px}
+.section-sheet .filter{font-size:15px;padding-inline:14px;gap:11px}
+.section-sheet .filter.active{background:var(--selected)}
+.section-sheet .directory{padding:24px clamp(22px,3.8vw,68px) 48px;max-width:1150px}
+.section-sheet .directory .search{max-width:420px}
+.section-sheet .group-heading h3{font-size:19px}
+.section-sheet .group-heading>.dot{width:11px;height:11px}
+.section-sheet .group-heading{margin:24px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.section-sheet .group-heading .ib{height:34px;width:34px;border:1px solid var(--line);border-radius:50%}
+.offering{grid-template-columns:minmax(0,1fr) 140px minmax(90px,17%) 76px 18px;min-height:64px}
+.offering>strong{text-align:right;font-weight:500}
+.offering>span{font-size:14px;color:var(--mid)}
+.crew{display:flex;align-items:center;margin-left:7px}
+.crew>*{margin-left:-7px;border:2px solid var(--paper)}
+.crew>small{display:grid;place-items:center;background:var(--selected);border-radius:50%;min-width:29px;height:29px;font-size:11px}
+.section-sheet .team-row{grid-template-columns:52px minmax(170px,1.4fr) minmax(138px,1fr) 100px 24px;gap:16px;padding:20px 6px;border:0}
+.roster-row{display:flex;align-items:center;border-bottom:1px solid var(--line);gap:30px}
+.roster-row>.btn{height:38px}
+@media(max-width:1120px){
+ .section-sheet .team-row{grid-template-columns:52px minmax(124px,1fr) 160px 20px}
+ .queue-filters{margin-left:14px}
+ .queue-filters button{padding:0 12px}
+ .profile-body{display:flex;flex-direction:column}
+ .about{border:0;padding:0}
+ .about dl{display:grid;grid-template-columns:2fr 3fr;gap:8px}
+ .about dl>*{margin:0}
+ .appointment-date .deadline{margin-left:70px}
+ .offering{grid-template-columns:minmax(0,1fr) 95px 90px 60px 18px;gap:8px}
+}
+@media(max-width:900px){
+ .visit-column{display:none}
+ .section-sheet .booking-list{border:none;flex:1}
+ .queue-entry{border-bottom:1px solid var(--line)}
+ .queue-entry .booking-item.active{background:var(--paper)}
+ .section-page .day-tools>.primary span{display:inline}
+ .section-page .day-tools>.primary{width:auto}
+ .queue-filters{margin-left:8px}
+ .queue-filters button{padding:0 8px;font-size:13px}
+ .bio .guest .btn span{display:none}
+ .bio .guest .btn{width:42px;padding:0}
+ .offering{grid-template-columns:minmax(0,1fr) 88px 56px 17px}
+ .offering .crew{display:none}
+}

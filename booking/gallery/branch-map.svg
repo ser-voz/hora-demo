@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 284" fill="none">
+  <!-- Schematic street plan for the design preview. No geographic data. -->
+  <defs>
+    <pattern id="block" width="146" height="95" patternUnits="userSpaceOnUse">
+      <rect width="146" height="95" fill="#ebeae6"/>
+      <path d="M0 95V0H146M146 0V95H0M70 0V95M0 43H146" stroke="white" stroke-width="5"/>
+      <g fill="#dfdfdb">
+        <path d="M9 10h27v11H19v13H9zM43 10h16v23H43zM81 9h13v24H81zM100 9h37v12h-11v12h-26z"/>
+        <path d="M9 53h15v31H9zM30 53h31v10H30zM38 69h23v15H38zM81 53h29v32H98V65H81zM119 54h17v28h-17z"/>
+      </g>
+    </pattern>
+    <path id="avenues" d="M-70 43H680M-70 138H680M-70 233H680M70-180V480M292-180V480M438-180V480"/>
+    <path id="water" d="M-25 138C57 140 84 233 177 229S292 201 367 228S491 302 596 236"/>
+    <path id="bridges" d="M70 103V355M292 112V370M438 185V370"/>
+  </defs>
+  <rect width="560" height="284" fill="#f2f0eb"/>
+  <g transform="rotate(-16 280 142)">
+    <rect x="-120" y="-145" width="800" height="600" fill="url(#block)"/>
+    <g fill="#cde4c7">
+      <rect x="77" y="49" width="65" height="82" rx="4"/>
+      <rect x="298" y="-46" width="47" height="84" rx="4"/>
+      <rect x="365" y="99" width="67" height="32" rx="4"/>
+      <rect x="444" y="50" width="59" height="41" rx="4"/>
+      <rect x="152" y="145" width="59" height="38" rx="4"/>
+      <rect x="369" y="287" width="63" height="80" rx="4"/>
+    </g>
+    <path d="M78 53Q125 74 84 101T141 127M100 48L123 130M444 51L503 90M366 105L431 112" stroke="#f7f7ed" stroke-width="2"/>
+    <use href="#avenues" stroke="#dcdad4" stroke-width="13"/>
+    <use href="#avenues" stroke="white" stroke-width="10"/>
+    <path d="M-50-55L165 80Q184 92 208 92H250Q277 92 306 111L563 296" stroke="#ded9cf" stroke-width="15"/>
+    <path d="M-50-55L165 80Q184 92 208 92H250Q277 92 306 111L563 296" stroke="#fff9e3" stroke-width="12"/>
+    <use href="#water" stroke="#cce3c4" stroke-width="83"/>
+    <use href="#water" stroke="#f7faee" stroke-width="65"/>
+    <use href="#water" stroke="#cce3c4" stroke-width="61"/>
+    <use href="#water" stroke="#a6d3e9" stroke-width="46"/>
+    <use href="#bridges" stroke="#d7d5d0" stroke-width="13"/>
+    <use href="#bridges" stroke="white" stroke-width="10"/>
+    <path d="M-40 43H616M70-40V380M438-40V370" stroke="#efece1" stroke-width="2"/>
+  </g>
+</svg>

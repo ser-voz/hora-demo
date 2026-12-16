@@ -1,0 +1,83 @@
+/* Shared interactive controls and booking drop targets. */
+.desktop .toggle input{height:26px;width:44px;background:#797973;flex:none}
+.desktop .toggle input:after{width:20px;height:20px;box-shadow:0 1px 3px #0003}
+.desktop .toggle input:checked{background:var(--ink)}
+.desktop .toggle input:checked:after{background:var(--paper);transform:translateX(18px)}
+.desktop .checkrow input{margin:0;width:20px;height:20px;accent-color:var(--ink)}
+.desktop .checkrow span{line-height:1.45}
+.desktop :is(.btn,.ib,.queue,.tab,.status,.badge,.text-btn,.filter,.demo-control,.pop-row){line-height:1.25;align-items:center}
+.desktop :is(.status,.badge){display:inline-flex;justify-content:center}
+.desktop :is(.btn,.pop-row) .icon{align-self:center}
+.desktop .pop-row+.pop-row,.desktop .filter+.filter{margin-top:4px}
+.desktop .pop-row.chosen,.desktop .pop-row.chosen:hover{background:var(--selected);font-weight:600}
+.desktop .pop-row.chosen .icon:last-child{margin-left:auto;color:var(--accent)}
+.desktop .pop-row:not(.chosen):hover{background:var(--soft)}
+.desktop #popup:not([hidden]){animation:open-menu .2s cubic-bezier(.2,.8,.24,1)}
+@keyframes open-menu{from{opacity:0;scale:.94}}
+.desktop .client-visit .visit-row{border-radius:12px;padding:14px 10px;gap:12px;box-sizing:border-box;border:none;margin:3px 0}
+.desktop .client-visit .visit-row:is(:hover,:focus-visible){background:var(--soft)}
+.desktop .image-pick{display:inline-flex;align-items:center;gap:14px;position:relative;cursor:pointer;max-width:100%}
+.desktop .image-pick input{position:absolute;width:100%;height:100%;opacity:0;cursor:pointer;inset:0}
+.desktop .image-pick .upload-tile{width:108px;aspect-ratio:1;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:7px;border:1.5px dashed var(--mid);border-radius:16px;text-align:center;flex:none;font-size:13px;font-weight:500;background:var(--soft);transition:background .16s}
+.desktop .image-pick:is(:hover,.dropping) .upload-tile{border-color:var(--accent);color:var(--warm-ink);background:var(--warm-tint)}
+.desktop .image-pick:focus-within .upload-tile{outline:2px solid var(--focus);outline-offset:3px}
+.desktop .image-pick small{margin:0;max-width:180px;font-size:12px}
+.desktop .image-pick small span{font-size:13px;color:var(--ink);display:block;margin-bottom:4px}
+.desktop .search-tabs{display:flex;gap:3px;flex:none;border-bottom:1px solid var(--line);overflow:auto;scrollbar-width:none}
+.search-tabs button{font-weight:500;min-height:44px;padding:0 13px;color:var(--mid);border-bottom:2px solid transparent;flex:none}
+.search-tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
+.search-tabs button:focus-visible{outline-offset:-3px}
+#global-results .person-choice{padding-inline:10px}
+#global-results .section:first-child{margin-top:10px}
+.desktop :is(.search,.field,.checkrow,.toggle,.panel-head,.day-line){min-width:0}
+.desktop .panel-head h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desktop .auth-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.desktop .auth-actions .text-btn{padding-inline:0}
+.desktop :is(h1,h2,h3,h4,.explain){overflow-wrap:anywhere}
+.desktop .stack .toggle input:not(:checked){background:#73736d}
+.desktop .feedback .ib{margin-left:auto}
+.desktop .shift-line{display:flex;align-items:center;gap:10px;margin-block:12px}
+.desktop .block-affected{display:flex;gap:6px;flex-direction:column;margin:10px 0;padding:12px;background:var(--soft);border-radius:12px}
+.desktop .block-affected strong{font-size:15px}
+.desktop .event[data-move]{cursor:grab}
+.desktop .event[data-move]:active{cursor:grabbing}
+.desktop .event[data-move],.desktop .phone-event{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.desktop .grid-scroll.dragging{cursor:grabbing;user-select:none;scroll-behavior:auto}
+.dragging .event[data-move]{cursor:grabbing}
+.dragging .event.drag-origin{opacity:.36}
+.dragging .slot{pointer-events:none;visibility:hidden}
+.move-window{position:absolute;left:3px;right:3px;border-inline:2px solid var(--success-ink);background:var(--success-tint);opacity:.9;pointer-events:none;z-index:1}
+.move-window.first{border-radius:6px 6px 0 0;border-top:1px solid var(--success-ink)}
+.move-window.last{border-radius:0 0 6px 6px;border-bottom:1px solid var(--success-ink)}
+.move-window.only{border-radius:6px;border:1px solid var(--success-ink)}
+.move-window.drop-here{background:var(--success-ink);border-radius:6px;z-index:4}
+.drag-bubble{position:fixed;pointer-events:none;z-index:100;max-width:calc(100vw - 24px);background:var(--ink);color:var(--paper);box-shadow:0 5px 18px #0002;border-radius:12px;padding:10px 14px;overflow-wrap:anywhere;line-height:1.45;font-weight:500;transform:translateX(-50%)}
+.drag-bubble.valid{background:var(--success-ink);color:var(--success-tint)}
+.drag-bubble b{display:block}
+.desktop .lane .event.overlap{left:67%;right:2px;padding-inline:6px;font-size:12px;z-index:3}
+.desktop .lane:has(.overlap) .event:not(.break){right:35%}
+.desktop .lane .event.overlap .icon{display:none}
+.desktop .move-summary{display:grid;gap:12px}
+.desktop .move-summary>.summary{padding:16px}
+.desktop .move-summary h4{color:var(--mid);margin-bottom:4px}
+.desktop .move-summary>.summary:last-child{background:var(--success-tint);color:var(--success-ink)}
+.desktop .move-summary>.summary:last-child h4{color:inherit}
+.desktop .move-summary .summary>.row{margin-top:8px}
+.desktop .auth-content .auth-actions .text-btn{font-weight:500}
+@media(min-width:761px){
+ @supports (appearance:base-select){
+  .desktop .select select,.desktop .select select::picker(select){appearance:base-select}
+  .desktop .select select{display:flex;align-items:center;line-height:1.35}
+  .desktop .select select::picker-icon{display:none}
+  .desktop .select select::picker(select){
+    border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 36px #0002;background:var(--paper);
+    color:var(--ink);padding:6px;max-height:min(420px,55vh);margin-block:4px
+  }
+  .desktop .select option{display:flex;align-items:center;min-height:40px;border-radius:9px;padding:9px 12px;white-space:normal}
+  .desktop .select option+option{margin-top:4px}
+  .desktop .select option:hover{background:var(--soft)}
+  .desktop .select option:checked{background:var(--selected);font-weight:600}
+  .desktop .select option::checkmark{order:2;margin-left:auto;color:var(--accent)}
+  .desktop .select option:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+ }
+}
