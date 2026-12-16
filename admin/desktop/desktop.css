@@ -149,7 +149,7 @@
 .desktop .filter{overflow-wrap:anywhere}
 .desktop .filters .filter.active{color:var(--ink)}
 .desktop .settings .filter,.desktop .business-page .filter{gap:13px}
-.auth .brand-img{width:148px}
+.auth .brand-img{width:calc(148px * var(--wordmark-scale,1))}
 .auth-content{width:min(440px,90%);margin:clamp(36px,7vh,86px) auto;padding-bottom:32px}
 .auth-content form{margin:18px auto 30px}
 .auth-content .btn{height:48px}
@@ -162,7 +162,7 @@
  .desktop .mast nav{margin-left:22px;gap:18px}
  .desktop .mast .workspace{padding-left:12px;margin-left:6px}
  .desktop .mast .workspace span{max-width:122px}
- .desktop .mast .wordmark{width:133px}
+ .desktop .mast .wordmark{width:calc(133px * var(--wordmark-scale,1))}
  .desktop .section-sheet .filters{width:225px;padding-inline:12px}
  .desktop .team-row>:nth-child(4){display:none}
  .desktop .section-sheet .team-row{grid-template-columns:52px minmax(120px,1fr) minmax(120px,170px) 20px}
@@ -171,7 +171,7 @@
  .desktop .mast nav{margin-left:16px;gap:15px}
  .desktop .mast .workspace :is(span,svg){display:none}
  .desktop .mast .tab{font-size:14px}
- .desktop .mast .wordmark{width:119px}
+ .desktop .mast .wordmark{width:calc(119px * var(--wordmark-scale,1))}
  .desktop .section-sheet .filters{width:210px}
  .desktop .config-scroll{padding-inline:30px}
  .desktop .offering{grid-template-columns:minmax(0,1fr) 98px 92px 78px 18px}
@@ -183,7 +183,7 @@
  .desktop .section-page .day-tools>.primary span{display:inline}
  .desktop .day-tools{flex-wrap:wrap}
  .desktop .section-page .day-tools{padding-block:12px;height:auto;gap:8px}
- .desktop .mast .wordmark{min-width:108px}
+ .desktop .mast .wordmark{min-width:calc(108px * var(--wordmark-scale,1))}
  .desktop .visit-column{min-width:0}
 }
 @media(prefers-reduced-motion:reduce){.desktop *, .desktop *:before,.desktop *:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}

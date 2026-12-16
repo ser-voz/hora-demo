@@ -11,10 +11,12 @@ try {
 function isDark(){
   return themeChoice==='dark'||(themeChoice==='system'&&systemTheme.matches)
 }
-const logoKey='hora.biz.logo'
-const defaultBrand='time'
+const logoKey='hora.biz.preview.type.logo'
+const defaultBrand='type'
+const typeMark='brand/type/hora-icon-rounded.svg'
 const timeMark='brand/time/hora-biz-time-mark.svg'
 const brandChoices={
+  type:{label:'Wordmark',word:['brand/type/hora-biz.svg','brand/type/hora-biz-on-dark.svg'],mark:[typeMark,typeMark]},
   time:{label:'Time',word:['brand/time/hora-biz-time.svg','brand/time/hora-biz-time-on-dark.svg'],mark:[timeMark,timeMark]},
   orbit:{label:'Orbit',word:['brand/orbit/hora-biz-orbit.svg','brand/orbit/hora-biz-orbit-on-dark.svg'],mark:['brand/orbit/hora-biz-orbit-mark.svg','brand/orbit/hora-biz-orbit-mark-on-dark.svg']},
   dial:{label:'Dial',word:['brand/dial/hora-biz-dial.svg','brand/dial/hora-biz-dial-on-dark.svg'],mark:['brand/dial/hora-biz-dial-mark.svg','brand/dial/hora-biz-dial-mark-on-dark.svg']},
@@ -42,6 +44,7 @@ function selectLogo(id){
   if($('#layer').open)pilot?closePanel():dismissPanel()
 }
 function syncAppearance(){
+  document.documentElement.dataset.brand=brand
   document.documentElement.dataset.theme=isDark()?'dark':'light'
   document.querySelector('meta[name=theme-color]').content=isDark()?'#191918':'#ffffff'
   const src=logoSource()

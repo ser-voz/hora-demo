@@ -10,7 +10,7 @@
  .desktop .theme-choice{width:auto}
  .desktop .scroller,.desktop .panel-body{overscroll-behavior:contain;scroll-padding-block:18px}
  .desktop .mast{padding:var(--safe-top) var(--inset) 0;height:calc(63px + var(--safe-top));gap:3px;overflow:visible}
- .desktop .mast .wordmark{width:124px;min-width:0;flex-shrink:1}
+ .desktop .mast .wordmark{width:calc(124px * var(--wordmark-scale,1));min-width:0;flex-shrink:1}
  .desktop .mast :is(.queue,.primary,.ib){height:44px;flex:none}
  .desktop .mast>.primary,.desktop .phone-heading .phone-add{background:var(--ink);color:var(--paper);width:44px;padding:0;border-radius:50%}
  .desktop .phone-heading .phone-add:hover{background:var(--action-hover)}

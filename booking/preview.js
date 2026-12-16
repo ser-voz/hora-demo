@@ -1,6 +1,6 @@
 'use strict'
 // Standalone design preview. TH4 does not offer public style saves in the pilot.
-const publicLogo=()=>'../admin/brand/orbit/hora-biz-orbit'+
+const publicLogo=()=>'../admin/brand/type/hora-biz'+
   (document.documentElement.dataset.theme==='dark'?'-on-dark':'')+'.svg'
 
 function previewAppearance(theme,accent){

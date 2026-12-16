@@ -43,7 +43,7 @@ const languageButton=()=>btn(icon('globe',18)+lang.toUpperCase()+icon('down',15)
 const hoursLine=(place=s.branch)=>`<span class="open"><i></i>${t('open')}</span><span>${t('closes',{time:clock(branchHours(place)[1])})}</span>`
 const legalLinks=()=>`<span class="inline-links" lang="en">${policyLink('privacy')}${policyLink('terms')}</span>`
 const footer=()=>`<footer class="wrap">
-  <a class="admin-link" href="../admin/" target="_top" title="${t('openAdmin')}" aria-label="${t('openAdmin')}"><img alt="Hora.biz" width="97" height="23" src="${publicLogo()}"></a>
+  <a class="admin-link" href="../admin/" target="_top" title="${t('openAdmin')}" aria-label="${t('openAdmin')}"><img alt="Hora.biz" width="73" height="18" src="${publicLogo()}"></a>
   ${legalLinks()}${btn(t('preview'),'demo','plain demo')}</footer>`
 function contactLinks(full=true){
   return `<div class="contacts">
@@ -201,7 +201,7 @@ function landing(){
   const length=Array.from(studio.name).length
   const size=length>54?'extended':length>22?'long':'short'
   const mast=split?`<header class="split-head"><div class="wrap">
-    <a class="admin-link" href="../admin/" target="_top" title="${t('openAdmin')}" aria-label="${t('openAdmin')}"><img alt="Hora.biz" width="138" height="32" src="${publicLogo()}"></a>${toolbar}
+    <a class="admin-link" href="../admin/" target="_top" title="${t('openAdmin')}" aria-label="${t('openAdmin')}"><img alt="Hora.biz" width="92" height="22" src="${publicLogo()}"></a>${toolbar}
   </div></header>`:''
   return `${mast}<main class="wrap business ${cover?'feature':profileLayout}" data-name-length="${size}">
     ${cover?bar+profileHeader():profileHeader()+bar}
