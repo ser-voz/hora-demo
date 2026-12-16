@@ -1,12 +1,11 @@
 'use strict'
-// Owner's design study, entered from Demo only. No writes to the profile or device settings.
+// Business page → Preview. Colors stay in the prototype and are never saved.
 const pageAccents=['ff501c','d43869','8852ec','2872de','008575']
 const previewColors={theme:'dark',accent:pageAccents[0]}
 let previewDevice='phone'
 function openColorPreview(){
   ui.auth=null
   ui.role='owner'
-  ui.previewColors=true
   navigate('Business page',true)
   switchConfigTab('colors')
   $('.filters .active')?.scrollIntoView({block:'nearest',inline:'nearest'})

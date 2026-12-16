@@ -126,12 +126,10 @@ function publicationActions(){
 }
 function publicEditorContent(){
   const items=[['texts',L.pageDetails,'edit'],['photos',L.photos,'system'],['layout',L.appearance,'tune'],['selection',L.shownOnPage,'list'],['address',L.pageAddress,'pin']]
-  const active=ui.tab||'texts'
   const admin=editor()
-  if(ui.previewColors&&admin){
-    items.splice(3,0,['colors',L.pageColors,'light'])
-    if(active==='colors')return {items,active,body:colorPreview()}
-  }
+  if(admin)items.splice(1,0,['colors',L.preview,'eye'])
+  const active=items.some(([key])=>key===ui.tab)?ui.tab:'texts'
+  if(active==='colors')return {items,active,body:colorPreview()}
   const tabs={
     texts:()=>fieldsByLanguage((k,main)=>{
       const v=web.about[k]||{}

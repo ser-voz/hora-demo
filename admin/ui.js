@@ -8,6 +8,7 @@ const sm = matchMedia('(max-width: 760px)')
 const md = matchMedia('(max-width: 1120px)')
 const icons = {
   home:'M3 10 12 3l9 7v10H15v-7H9v7H3Z',
+  eye:'M2 12Q5.5 5 12 5t10 7q-3.5 7-10 7T2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   system:'M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm8 12v4M8 20h8',
   smartphone:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 17h2',
   light:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
