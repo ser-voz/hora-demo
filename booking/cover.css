@@ -17,8 +17,6 @@
 .feature .photo img[src$="studio-wide.webp"]{object-position:78% center}
 /* Keep rounded scroll positions outside the visible edges of the cover. */
 .gallery.loop{inset-inline:-2px;user-select:none;-webkit-user-select:none}
-.gallery.loop.dragging{scroll-snap-type:none}
-.gallery.loop.dragging,.gallery.loop.dragging .photo{cursor:grabbing}
 .gallery.loop .photo{scroll-snap-stop:always}
 .feature .photo-pager{
   position:absolute;bottom:24px;right:24px;display:flex;align-items:center;

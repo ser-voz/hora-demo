@@ -54,7 +54,7 @@ function contactLinks(full=true){
 }
 function contactSection(){
   const details=`<h2>${t('contacts')}</h2>${contactLinks()}`
-  if(profileLayout!=='split'||previewParams.get('map')==='0')return `<section id="contacts">${details}</section>`
+  if(!['split','cards'].includes(profileLayout)||previewParams.get('map')==='0')return `<section id="contacts">${details}</section>`
   // Design sample only. The public profile has no coordinates or map links.
   return `<section id="contacts" class="with-map">
     <div>${details}</div>
@@ -87,7 +87,7 @@ function catalog(inFlow=false){
 let profileLayout=layoutName(previewParams.get('layout'))
 let coverIndex=0
 const coverPhotos=()=>coverAlbums[profileLayout]
-const wideCover=()=>profileLayout==='panorama'||profileLayout==='overview'
+const wideCover=()=>profileLayout==='panorama'||profileLayout==='overview'||profileLayout==='cards'
 function photoPager(){
   if(coverPhotos().length===1)return `<div class="photo-pager">${ib('expand','photo:0',t('photos'),'aria-haspopup="dialog"')}</div>`
   const allPhotos=profileLayout==='album'?`<span class="show-album">${icon('grid',17)}${t('allPhotos')}</span>`:''
@@ -113,12 +113,13 @@ function gallery(){
   </div>`
 }
 function branchButton(cls='branch-button'){
-  const label=icon('pin',17)+placeName(s.branch)
+  const address=profileLayout==='cards'&&cls==='pin-link'?branchAddresses[s.branch]:''
+  const label=icon('pin',17)+placeName(s.branch)+(address?`<small>${esc(address)}</small>`:'')
   if(branches.length===1)return `<span class="meta">${label}</span>`
   const plural=new Intl.PluralRules(lang).select(branches.length)
   const key=plural==='one'?'placeCountOne':plural==='few'?'placeCountFew':'placeCount'
   const count=cls==='pin-link'?`<span class="branch-total">${branches.length} ${t(key)}</span>`:''
-  return btn(label+count+icon('down',16),'place',cls,aria(t('location')+' · '+placeName(s.branch)+' · '+branches.length+' '+t(key)))
+  return btn(label+count+icon('down',16),'place',cls,aria([t('location'),placeName(s.branch),address,branches.length+' '+t(key)].filter(Boolean).join(' · ')))
 }
 function team(){
   const team=branchTeam(s.branch)
@@ -187,34 +188,50 @@ function profileHeader(){
       ${gallery()}
     </header>`
 }
+function cardProfile(nav,content){
+  return `<div class="profile">${gallery()}</div>
+    <div class="columns">
+      <header class="card-intro"><h1>${esc(studio.name)}</h1><p>${t('intro')}</p></header>
+      <aside class="booking-card card">
+        ${branchButton('pin-link')}
+        ${btn(hoursLine()+icon('down',16),'hours','open-row','aria-haspopup="dialog"')}
+        <div class="card-actions">
+          <div class="open-row">${hoursLine()}</div>
+          ${btn(t('bookNow')+icon('arrow'),'book','primary full')}
+          <p class="sub">${t(s.manual?'manual':'auto')}</p>
+          ${weekHours()}
+        </div>
+      </aside>
+      <div class="sections-body">${nav}${content}</div>
+    </div>`
+}
 function landing(){
   const works=workPhotos()
   const sections=['services','team',...(works.length?['portfolio']:[]),'about','contacts']
-  const cover=profileLayout==='cover',split=profileLayout==='split'
+  const cover=profileLayout==='cover',cards=profileLayout==='cards'
+  const masthead=profileLayout==='split'||cards
   const toolbar=`<div class="toolbar">${languageButton()}${btn(icon('share',18)+`<span>${t('share')}</span>`,'share','share',aria(t('share')))}</div>`
+  const nav=`<nav class="sections" aria-label="${esc(studio.name)}">${rows(sections,(key,i)=>
+    btn(t(key),'jump:'+key,'anchor',i===0?'aria-current="location"':''))}</nav>`
   const bar=`<div class="section-bar">
       ${cover?branchButton('pin-link'):''}
-      <nav class="sections" aria-label="${studio.name}">${rows(sections,(key,i)=>
-        btn(t(key),'jump:'+key,'anchor',i===0?'aria-current="location"':''))}</nav>
-      ${split?'':toolbar}
+      ${nav}
+      ${masthead?'':toolbar}
     </div>`
   const length=Array.from(studio.name).length
   const size=length>54?'extended':length>22?'long':'short'
-  const mast=split?`<header class="split-head"><div class="wrap">
+  const mast=masthead?`<header class="split-head"><div class="wrap">
     <a class="admin-link" href="../admin/" target="_top" title="${t('openAdmin')}" aria-label="${t('openAdmin')}"><img alt="Hora.biz" width="92" height="22" src="${publicLogo()}"></a>${toolbar}
   </div></header>`:''
+  const content=`<section id="services"><h2>${t('services')}</h2><div id="catalog">${catalog()}</div></section>
+    <section id="team">${team()}</section>
+    ${works.length?portfolio(works):''}
+    <section id="about"><h2>${t('about')}</h2><p>${t('aboutText')}</p></section>
+    ${contactSection()}`
+  const body=cards?cardProfile(nav,content):`${cover?bar+profileHeader():profileHeader()+bar}
+    <div class="columns"><div class="sections-body">${content}</div>${bookingCard()}</div>`
   return `${mast}<main class="wrap business ${cover?'feature':profileLayout}" data-name-length="${size}">
-    ${cover?bar+profileHeader():profileHeader()+bar}
-    <div class="columns">
-      <div class="sections-body">
-        <section id="services"><h2>${t('services')}</h2><div id="catalog">${catalog()}</div></section>
-        <section id="team">${team()}</section>
-        ${works.length?portfolio(works):''}
-        <section id="about"><h2>${t('about')}</h2><p>${t('aboutText')}</p></section>
-        ${contactSection()}
-      </div>
-      ${bookingCard()}
-    </div>
+    ${body}
     <div class="dock landing-dock">${btn(t('bookNow')+icon('arrow'),'book','primary full')}</div>
   </main>`
 }

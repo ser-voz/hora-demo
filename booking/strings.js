@@ -7,6 +7,8 @@ const studio={
   name:'Juniper Studio', phone:'+1 512 555 0108', email:'hello@example.com',
   site:'juniper.example.com', url:'https://hora.biz/juniper-studio', branches:['East 6th','South Congress']
 }
+// Optional public address labels from the two branches in the admin demo.
+const branchAddresses=['608 E 6th St, Austin, TX 78701','1412 S Congress Ave, Austin, TX 78704']
 const people=[
   ['Maya Chen','maya',['Creative director','Креативна директорка','Креативный директор'],540,1080],
   ['Jordan Ellis','jordan',['Hair stylist','Стиліст','Стилист'],540,1020],
@@ -73,7 +75,7 @@ const photos=[
   ['gallery/juniper-cover.webp',['Chestnut waves in the afternoon sun','Каштанові хвилі на сонці','Каштановые волны на солнце']]
 ]
 // Same catalog in every study. In C each interior is paired with a detail.
-const coverAlbums={split:[0,1,3,4],panorama:[8,0,1,3,4],album:[1,0,8,2,4,5],cover:[9,8,1,3,4],overview:[1,8,0,3,4]}
+const coverAlbums={split:[0,1,3,4],panorama:[8,0,1,3,4],album:[1,0,8,2,4,5],cover:[9,8,1,3,4],overview:[1,8,0,3,4],cards:[1,8,0,3,4]}
 const layoutName=(name,fallback='split')=>Object.hasOwn(coverAlbums,name)?name:fallback
 const copy={
   openAdmin:['Open admin demo','Відкрити демо адмінки','Открыть демо админки'],
@@ -83,6 +85,7 @@ const copy={
   album:['Gallery','Галерея','Галерея'],
   cover:['Cover','Обкладинка','Обложка'],
   overview:['Profile','Профіль','Профиль'],
+  cards:['Cards','Картки','Карточки'],
   sampleBusiness:['Example business','Приклад бізнесу','Пример бизнеса'],
   salon:['Hair salon','Салон','Салон'],fitness:['Fitness','Фітнес','Фитнес'],
   meetTeam:['Meet the team','Наші майстри','Наши мастера'],
@@ -232,5 +235,3 @@ const t=(key,args={})=>{
   const fields={business:studio.name,businessPhoneOrEmail:studio.phone,product:'Hora.biz',...args}
   return value.replace(/\{(\w+)\}/g,(_,field)=>fields[field])
 }
-
-studio.url=new URL('./',location.href).href

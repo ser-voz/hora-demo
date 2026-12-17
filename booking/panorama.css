@@ -17,8 +17,8 @@
 .work-grid .work-image:nth-child(2):nth-last-child(3n+1){grid-column:span 3;aspect-ratio:1.55}
 .work-grid .work-image:first-child:nth-last-child(3n+1){grid-column:span 6;aspect-ratio:2.15}
 .photo-steps{display:none}
-:is(.panorama,.overview) .photo:active{opacity:1}
-:is(.panorama,.overview) .photo img{transform:none;transition:none}
+:is(.panorama,.overview,.cards) .photo:active{opacity:1}
+:is(.panorama,.overview,.cards) .photo img{transform:none;transition:none}
 @media(hover:hover){
   :is(.split,.panorama,.overview) .photo-pager button:hover{background:#ffffff29;color:white}
 }
@@ -55,20 +55,20 @@
 @media(max-width:760px){
   .split .photo-pager{bottom:12px;right:12px}
   :is(.panorama,.overview) .cover{min-height:clamp(265px,83vw,388px)}
-  :is(.panorama,.overview) .photo img[src$="studio-wide.webp"]{object-position:78% center}
-  :is(.panorama,.overview) .cover:after{content:none}
-  :is(.panorama,.overview) .photo-pager{
+  :is(.panorama,.overview,.cards) .photo img[src$="studio-wide.webp"]{object-position:78% center}
+  :is(.panorama,.overview,.cards) .cover:after{content:none}
+  :is(.panorama,.overview,.cards) .photo-pager{
     bottom:4px;right:calc(var(--gutter) - 6px);background:none;border:0;overflow:visible
   }
-  :is(.panorama,.overview) .photo-pager .circle:not(:only-child){display:none}
-  :is(.panorama,.overview) .photo-pager button{
+  :is(.panorama,.overview,.cards) .photo-pager .circle:not(:only-child){display:none}
+  :is(.panorama,.overview,.cards) .photo-pager button{
     position:relative;background:none;color:white;isolation:isolate;padding:0 15px;gap:6px
   }
-  :is(.panorama,.overview) .photo-pager button:before{
+  :is(.panorama,.overview,.cards) .photo-pager button:before{
     content:'';position:absolute;inset:9px 6px;border-radius:8px;background:#121210b8;z-index:-1
   }
-  :is(.panorama,.overview) .photo-pager svg{width:13px;height:13px}
-  :is(.panorama,.overview) .counter-text{font-size:11px;letter-spacing:0}
+  :is(.panorama,.overview,.cards) .photo-pager svg{width:13px;height:13px}
+  :is(.panorama,.overview,.cards) .counter-text{font-size:11px;letter-spacing:0}
   .photo-steps{
     position:absolute;bottom:24px;left:var(--gutter);display:flex;gap:5px;
     pointer-events:none;filter:drop-shadow(0 1px 2px #0007)

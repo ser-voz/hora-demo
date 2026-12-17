@@ -95,44 +95,20 @@ window.addEventListener('resize',()=>{
   coverViewport=innerWidth
   positionCover()
 })
-function enableCoverDrag(gallery){
-  let start
-  gallery.addEventListener('wheel',()=>{coverTarget=null},{passive:true})
-  gallery.addEventListener('pointerdown',event=>{
-    coverTarget=null
-    if(event.pointerType!=='mouse'||event.button!==0)return
-    start={x:event.clientX,left:gallery.scrollLeft,index:coverIndex}
-  })
-  gallery.addEventListener('pointermove',event=>{
-    if(!start||event.pointerType!=='mouse'||!(event.buttons&1))return
-    const dx=event.clientX-start.x
-    if(!gallery.hasPointerCapture(event.pointerId)){
-      if(Math.abs(dx)<6)return
-      gallery.setPointerCapture(event.pointerId)
-      gallery.classList.add('dragging')
-    }
-    gallery.scrollLeft=start.left-dx
-  })
-  const finish=event=>{
-    if(!start)return
-    const dx=event.clientX-start.x
-    const index=start.index
-    start=null
-    if(!gallery.classList.contains('dragging'))return
-    gallery.classList.remove('dragging')
-    const step=event.type==='pointerup'&&Math.abs(dx)>Math.min(62,gallery.clientWidth*.14)?-Math.sign(dx):0
-    scrollCover(gallery,index+step)
-  }
-  gallery.addEventListener('pointerup',finish)
-  gallery.addEventListener('pointercancel',finish)
-  gallery.addEventListener('lostpointercapture',finish)
-}
 function initGallery(){
   const gallery=$('.gallery')
   if(!gallery)return
   const loop=gallery.classList.contains('loop'),count=coverPhotos().length
-  if(loop)enableCoverDrag(gallery)
   positionCover()
+  // Releasing the mouse on the same photo after moving can still fire a click.
+  let pressX=null
+  gallery.addEventListener('pointerdown',e=>{
+    pressX=e.pointerType==='mouse'?e.clientX:null
+    if(pressX===null)coverTarget=null
+  })
+  gallery.addEventListener('click',e=>{
+    if(e.detail&&pressX!==null&&Math.abs(e.clientX-pressX)>6)e.stopPropagation()
+  })
   gallery.addEventListener('scroll',()=>{
     if(!gallery.isConnected||pairedCover())return
     const width=gallery.getBoundingClientRect().width
@@ -140,7 +116,7 @@ function initGallery(){
     const position=gallery.scrollLeft/width
     const index=loop?(Math.round(position)+count-1)%count:Math.min(count-1,Math.max(0,Math.round(position)))
     if(index!==coverIndex)showCover(gallery,index)
-    if(!loop||gallery.classList.contains('dragging'))return
+    if(!loop)return
     // Recenter on the identical slide and carry any further steps across the seam.
     const shift=position<=.002?count:position>=count+1-.002?-count:0
     if(coverTarget!==null&&Math.abs(position-1-coverTarget)<.002)coverTarget=null
@@ -408,6 +384,7 @@ function activate(button){
     case 'mode':changeMode(arg==='manual');break
     case 'scene':scene(arg);break
     case 'share':
+      studio.url=demoUrl()
       dialog(t('share'),`<input id="share-link" value="${studio.url}" readonly ${aria(t('share'))}>${btn(icon('copy')+t('copyLink'),'copy','primary full')}`)
       break
     case 'copy':copyLink();break
@@ -563,8 +540,8 @@ root.addEventListener('pointerdown',e=>{
 let touch
 document.addEventListener('touchstart',e=>{
   if(e.touches.length!==1){touch=null;return}
-  const swipeCover=pairedCover()&&e.target.closest('.album .gallery')
-  touch=swipeCover||e.target.closest('.day-strip,.viewer .photo-frame')?e.touches[0]:null
+  const swipePhoto=small.matches&&e.target.closest('.viewer .photo-frame')
+  touch=swipePhoto||e.target.closest('.day-strip')?e.touches[0]:null
 },{passive:true})
 // Don't let a horizontal photo swipe consume the next tap as a scroll stop.
 layer.addEventListener('touchmove',e=>{
@@ -580,7 +557,6 @@ document.addEventListener('touchend',e=>{
   if(Math.abs(dx)<42||Math.abs(dx)<Math.abs(dy)*1.5)return
   const delta=dx>0?-1:1
   if(layer.open)showPhoto(photoIndex+delta)
-  else if(e.target.closest('.album .gallery'))stepCover(delta)
   else chooseDay(chosen().day+delta*7)
 },{passive:true})
 window.addEventListener('scroll',()=>{
@@ -613,3 +589,10 @@ window.addEventListener('popstate',e=>{
 })
 scene(location.hash.slice(1)||'home',true)
 history.replaceState({page:s.page,revision},'')
+
+function demoUrl(){
+  const link=new URL('./',location.href)
+  if(profileLayout!=='split')link.searchParams.set('layout',profileLayout)
+  if(fitnessDemo)link.searchParams.set('business','fitness')
+  return link.href
+}

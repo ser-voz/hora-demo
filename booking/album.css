@@ -25,11 +25,11 @@
   .album .cover{height:clamp(296px,26vw,352px)}
   .album .gallery{
     display:grid;grid-template-columns:2fr 1fr;grid-template-rows:100%;gap:12px;isolation:isolate;
-    overflow:clip;scroll-snap-type:none;touch-action:pan-y pinch-zoom
+    overflow:clip
   }
   /* With an isolated gallery, the fading photos add up to one opaque image per column. */
   .album .photo{
-    grid-area:1/1;border-radius:22px;touch-action:pan-y pinch-zoom;
+    grid-area:1/1;border-radius:22px;
     mix-blend-mode:plus-lighter;transition:none
   }
   .album .photo:nth-child(even){grid-column:2}
